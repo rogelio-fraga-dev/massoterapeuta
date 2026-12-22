@@ -1,0 +1,53 @@
+---
+import Exemplo from './Exemplo.astro';
+import { galeria, galeriaInicio } from '../data/site';
+import { arquivo } from '../lib/url';
+// Numera os exemplos em sequência com as fotos do espaço (1 a 4) e o retrato (5)
+let foto = 5, video = 0;
+const itens = galeria.map((g) => ({ ...g, n: g.arquivo ? 0 : g.tipo === 'foto' ? ++foto : ++video }));
+---
+<section class="secao galeria" id="galeria" data-galeria data-inicio={galeriaInicio}>
+  <div class="caixa topo-galeria">
+    <h2>Um pouco do meu trabalho</h2>
+    <div class="setas">
+      <span data-galeria-conta aria-live="polite">{galeriaInicio + 1} de {itens.length}</span>
+      <button type="button" data-galeria-volta aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" data-galeria-vai aria-label="Próximo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <ul data-galeria-faixa tabindex="0" aria-label="Fotos e vídeos do trabalho do Mario">
+    {itens.map((g, i) => (
+      <li class:list={{ ativo: i === galeriaInicio }}>
+        <div class="moldura">
+          {!g.arquivo && <Exemplo tipo={g.tipo} n={g.n} titulo={g.titulo} />}
+          {g.arquivo && g.tipo === 'foto' && <img src={arquivo(`fotos/${g.arquivo}`)} alt={g.titulo} loading="lazy" />}
+          {g.arquivo && g.tipo === 'video' && (
+            <button type="button" data-video aria-label={`Tocar ou pausar o vídeo: ${g.titulo}`}>
+              <video src={arquivo(`videos/${g.arquivo}.mp4`)} poster={arquivo(`videos/${g.arquivo}.jpg`)} muted loop playsinline preload="none" width="720" height="900"></video>
+              <svg class="sinal" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="rgb(35 43 33 / 0.72)"/><path d="M19 15.5l14 8.5-14 8.5z" fill="#fff"/></svg>
+            </button>
+          )}
+        </div>
+        {g.arquivo && <p>{g.titulo}</p>}
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .galeria { overflow: clip; }
+  .topo-galeria { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+  .setas { display: flex; align-items: center; gap: 0.6rem; }
+  .setas span { margin-right: 0.6rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+  .setas button { width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 0; background: var(--salvia); color: #fff; display: grid; place-items: center; transition: background-color 0.3s, opacity 0.3s; }
+  .setas button:hover { background: var(--folha); } .setas button:disabled { opacity: 0.3; cursor: default; }
+  ul { --larg: min(70vw, 19.5rem, 44svh); list-style: none; display: flex; gap: 1rem; padding: 1.5rem calc(50% - var(--larg) / 2) 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  li { flex: none; width: var(--larg); scroll-snap-align: center; display: grid; gap: 0.8rem; align-content: start; transition: transform 0.7s var(--calmo), opacity 0.7s; transform: scale(0.92); opacity: 0.72; }
+  li:global(.ativo) { transform: none; opacity: 1; }
+  .moldura { aspect-ratio: 4 / 5; border-radius: 1.4rem; overflow: hidden; background: var(--salvia); }
+  .moldura button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+  img, video { width: 100%; height: 100%; object-fit: cover; }
+  .sinal { position: absolute; inset: 0; margin: auto; transition: opacity 0.4s; }
+  li:global(.tocando) .sinal { opacity: 0; }
+  p { text-align: center; line-height: 1.4; color: var(--texto-2); }
+</style>

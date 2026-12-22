@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import Botao from './Botao.astro';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+---
+<header class="topo" data-topo>
+  <div class="caixa linha-topo">
+    <a class="marca" href="#inicio" aria-label="Espaço Bem-Estar, voltar ao início">
+      <Logo animada class="simbolo" />
+      <span aria-hidden="true"><b>ESPAÇO</b><i>BEM-ESTAR</i></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Serviços</a><a href="#corpo">Onde dói</a><a href="#galeria">Galeria</a><a href="#sobre">O espaço</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="som" type="button" data-trilha aria-pressed="false" aria-label="Música ambiente">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6"/><path d="M9 6v12"/><path d="M14 9v6"/><path d="M19 7v10"/></g></svg>
+    </button>
+    <Botao class="agendar" href={linkWhatsapp(mensagens.geral)} icone="whatsapp">Agendar</Botao>
+  </div>
+</header>
+<style>
+  .topo { position: sticky; top: 0; z-index: 30; color: var(--claro); background: var(--salvia); transition: background-color 0.5s, box-shadow 0.5s; }
+  .topo:global(.rolou) { background: color-mix(in srgb, var(--folha) 94%, transparent); }
+  .linha-topo { display: flex; align-items: center; gap: 1rem; min-height: 4rem; }
+  .marca { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; margin-right: auto; }
+  .marca :global(.simbolo) { width: 3.3rem; }
+  .marca span { display: grid; font-family: var(--titulo); line-height: 1.25; }
+  .marca b { font-weight: 300; letter-spacing: 0.36em; font-size: 0.98rem; color: #e1e5dd; }
+  .marca i { font-style: normal; font-weight: 300; letter-spacing: 0.235em; font-size: 0.75rem; color: #c3ccb1; }
+  nav { display: none; gap: 1.6rem; margin-right: 0.5rem; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 0.98rem; padding-block: 0.6rem; background: linear-gradient(var(--ambar), var(--ambar)) 0 85% / 0 1.5px no-repeat; transition: background-size 0.5s var(--calmo); }
+  nav a:hover { background-size: 100% 1.5px; }
+  .som { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.35); background: none; }
+  .som path { transform-origin: 50% 50%; transform: scaleY(0.35); transition: transform 0.4s; }
+  .som[aria-pressed='true'] { background: var(--chama); color: var(--folha); border-color: transparent; }
+  .som[aria-pressed='true'] path { animation: barra 1.9s ease-in-out infinite alternate; }
+  .som path:nth-child(2) { animation-delay: -0.7s !important; } .som path:nth-child(3) { animation-delay: -1.3s !important; } .som path:nth-child(4) { animation-delay: -0.3s !important; }
+  @keyframes barra { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+  .topo :global(.agendar) { display: none; }
+  @media (min-width: 720px) { .topo :global(.agendar) { display: inline-flex; min-height: 2.9rem; } }
+  @media (min-width: 1000px) { nav { display: flex; } }
+</style>

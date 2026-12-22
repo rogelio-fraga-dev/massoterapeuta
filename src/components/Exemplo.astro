@@ -1,0 +1,33 @@
+---
+// Lugar reservado para foto ou vídeo profissional. Mostra a sugestão do que registrar.
+import { folhaDePalmeira } from '../lib/folha';
+interface Props { tipo: 'foto' | 'video'; n: number; titulo: string; class?: string }
+const { tipo, n, titulo, class: classe } = Astro.props;
+const folha = folhaDePalmeira(11, 240, 60);
+const tons = [['#5f6b57', '#4c5746'], ['#6d7a61', '#58644e'], ['#4b5645', '#3a4435'], ['#68745d', '#556049']];
+const [fundo, planta] = tons[n % tons.length];
+---
+<div class:list={['exemplo', classe]} style={`--fundo:${fundo};--planta:${planta}`}>
+  <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g transform={`translate(${n % 2 ? -20 : 320} 300) rotate(${n % 2 ? -52 : 232})`}><path d={folha} /></g>
+    <g transform={`translate(${n % 2 ? 320 : -20} 330) rotate(${n % 2 ? 214 : -30})`}><path d={folha} /></g>
+  </svg>
+  <span class="mira" aria-hidden="true"></span>
+  <span class="miolo">
+    <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">{tipo === 'foto' ? <><path d="M4 10h5l2.4-3.5h9.2L23 10h5v15.5H4z"/><circle cx="16" cy="17" r="5"/></> : <><rect x="3.5" y="8" width="17.5" height="16" rx="2.5"/><path d="M21 14l7.5-4.2v12.4L21 18"/></>}</svg>
+    <b>{tipo === 'foto' ? 'Foto' : 'Vídeo'} profissional&nbsp;{n}</b>
+    <span>{titulo}</span>
+    <i>EXEMPLO</i>
+  </span>
+</div>
+<style>
+  .exemplo { position: relative; overflow: hidden; width: 100%; height: 100%; background: var(--fundo); color: var(--claro); display: grid; place-items: center; text-align: center; }
+  .exemplo > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .exemplo > svg path { fill: var(--planta); }
+  .exemplo { container-type: inline-size; }
+  .mira { position: absolute; inset: 0.9rem; --c: rgb(255 255 255 / 0.65); --t: 1.5px; --l: 1.3rem;
+    background: linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l), linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l), linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l), linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l); background-repeat: no-repeat; }
+  .miolo { position: relative; display: grid; justify-items: center; gap: 0.25rem; padding: 1.4rem 1.2rem; line-height: 1.3; font-size: 0.92rem; }
+  .miolo b { font-family: var(--titulo); font-weight: 400; font-size: 1.1rem; margin-top: 0.35rem; }
+  i { font-style: normal; font-weight: 700; font-size: 0.78rem; margin-top: 0.5rem; padding: 0.12rem 0.6rem; border-radius: 99px; border: 1px dashed currentColor; }
+  @container (max-width: 200px) { .miolo { padding: 1rem 1.1rem; font-size: 0.82rem; gap: 0.1rem; } .miolo svg { width: 24px; height: 24px; } .miolo b { font-size: 0.95rem; } i { margin-top: 0.3rem; } .mira { inset: 0.55rem; } }
+</style>

@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/mario-centralizado.jpg';
+import Exemplo from './Exemplo.astro';
+import { folhaDePalmeira } from '../lib/folha';
+import { arquivo } from '../lib/url';
+import { fotosEspaco, site } from '../data/site';
+const folha = folhaDePalmeira(13, 230, 70);
+const palmeiras = [[70, 330, -78, 1], [70, 330, -40, 0.9], [70, 330, -128, 0.85], [330, 340, -96, 1.05], [330, 340, -58, 0.95], [330, 340, -140, 0.9], [560, 330, -88, 0.95], [560, 330, -130, 1], [560, 330, -48, 0.8]];
+const quadrados = Array.from({ length: 5 }, (_, i) => i);
+---
+<section class="secao" id="sobre">
+  <div class="caixa">
+    <div class="abre">
+      <h2>O Espaço</h2>
+      <p>Esse não é apenas um estúdio novo. É a prova de que alguns recomeços exigem coragem, paciência e muita dedicação. Cada detalhe foi pensado para acolher, cuidar e proporcionar a melhor experiência possível.</p>
+    </div>
+    <div class="mosaico">
+      <button class="sala acesa" type="button" data-sala aria-pressed="true" aria-label="Luminária do estúdio: acender ou apagar">
+        <svg viewBox="0 0 640 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs><radialGradient id="luz-sala"><stop offset="0" stop-color="#ffc27a" stop-opacity=".95"/><stop offset=".5" stop-color="#f6a955" stop-opacity=".35"/><stop offset="1" stop-color="#f6a955" stop-opacity="0"/></radialGradient></defs>
+          <rect width="640" height="460" fill="#8d8f8b"/><rect width="640" height="46" fill="#cdbfa9"/><rect y="46" width="640" height="8" fill="#e6dbc6"/>
+          <g fill="#59634f">{palmeiras.map(([x, y, r, s]) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><path class="palma" d={folha} /></g>)}</g>
+          <g class="arara" transform="translate(250 104)"><path d="M0 0C14 -20 36 -30 58 -26C44 -18 38 -8 34 4C22 10 10 10 0 0Z" fill="#b9854a"/><path d="M26 2C30 18 22 34 8 44C8 30 10 14 18 4Z" fill="#7a8a63"/><path d="M0 0C-12 8 -28 20 -44 24C-30 10 -16 -2 0 0Z" fill="#a8663a"/></g>
+          <rect y="376" width="640" height="84" fill="#3b4037"/>
+          <g stroke="#30352d" stroke-width="2">{[388, 402, 418, 436].map((y) => <path d={`M0 ${y}H640`} />)}</g>
+          <g fill="none" stroke="#c98f4c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M92 404V262L172 158"/></g>
+          <path d="M160 142l38 28-14 20-38-28z" fill="#d79a54"/><circle class="lampada" cx="188" cy="190" r="13"/>
+          <g fill="#c7904f"><path d="M218 330l-16 92h14l22-92zM520 330l16 92h-14l-22-92z"/><rect x="212" y="376" width="314" height="9"/></g>
+          <path d="M184 292h372q14 0 14 14v18q0 14-14 14H184q-14 0-14-14v-18q0-14 14-14z" fill="#f1efe4"/>
+          <ellipse cx="150" cy="298" rx="36" ry="13" fill="#e6e0cd"/>
+          <g transform="translate(206 288)"><rect width="100" height="84" rx="4" fill="#f4f2ea"/>{quadrados.map((i) => <><rect x={i * 20} width="10" height="84" fill="#23241f" opacity=".72" /><rect y={i * 17} width="100" height="8" fill="#23241f" opacity=".72" /></>)}</g>
+          <g fill="#6f8a56"><path d="M598 378C576 330 580 280 590 250C602 290 604 340 604 378ZM606 378C606 330 618 292 636 268C638 310 626 350 612 378ZM594 378C580 350 560 330 546 322C556 346 572 368 588 378Z"/></g><path d="M574 376h60l-8 52h-44z" fill="#d8cdb8"/>
+          <rect class="noite" width="640" height="460" fill="#151c15"/>
+          <circle class="clarao" cx="188" cy="190" r="290" fill="url(#luz-sala)"/>
+        </svg>
+        <span class="toque"><b data-sala-texto>Toque para apagar a luz</b></span>
+      </button>
+      {fotosEspaco.map((f, i) => <div class="foto" data-surge>{f.arquivo ? <img src={arquivo(`fotos/${f.arquivo}`)} alt={f.titulo} loading="lazy" /> : <Exemplo tipo="foto" n={i + 1} titulo={f.titulo} />}</div>)}
+    </div>
+    <div class="mario">
+      <div class="retratos">
+        <div class="retrato"><Image src={foto} alt="Mario, massoterapeuta do Espaço Bem-Estar, sorrindo" widths={[360, 492]} sizes="(min-width: 900px) 22rem, 60vw" quality={88} /></div>
+        {site.rascunho && <div class="reserva"><Exemplo tipo="foto" n={5} titulo="Retrato do Mario" /></div>}
+      </div>
+      <div class="fala">
+        <h2>O Mario</h2>
+        <p>Durante um tempo, eu precisei desacelerar. Organizar ideias, mudar caminhos e construir, em silêncio, o que hoje tenho orgulho de mostrar.</p>
+        <p>Seja muito bem-vindo à minha nova fase. Que ela seja tão especial para você quanto está sendo para mim.</p>
+        <p class="formacao">{site.formacao}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .abre { display: grid; gap: 1rem; }
+  .abre p { max-width: 40rem; }
+  .mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.5rem; }
+  .foto { aspect-ratio: 5 / 6; border-radius: 1.25rem; overflow: hidden; } .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .sala { grid-column: 1 / -1; position: relative; padding: 0; border: 0; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 640 / 460; background: #8d8f8b; }
+  .sala svg { width: 100%; height: 100%; }
+  .noite { opacity: 0.68; transition: opacity 1.2s; } .clarao { opacity: 0; transition: opacity 0.9s; mix-blend-mode: screen; } .lampada { fill: #6a5a44; transition: fill 0.6s; }
+  .acesa .noite { opacity: 0.2; } .acesa .clarao { opacity: 1; } .acesa .lampada { fill: #ffe2b0; }
+  .toque { position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.45rem 1rem; border-radius: 99px; background: rgb(35 43 33 / 0.82); color: #fff; font-size: 0.95rem; }
+  .toque b { font-weight: 600; }
+  .mario { display: grid; gap: 2rem; margin-top: var(--secao); align-items: center; }
+  .retratos { position: relative; padding: 0 22% 2.5rem 0; max-width: 32rem; }
+  .retrato { border-radius: 1.5rem; overflow: hidden; aspect-ratio: 1 / 1.12; } .retrato :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+  .reserva { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 5 / 7; border-radius: 1.1rem; overflow: hidden; border: 5px solid var(--nevoa); font-size: 0.85rem; }
+  .fala { display: grid; gap: 1rem; } .fala p { max-width: 34rem; }
+  .formacao { font-family: var(--titulo); font-size: 1.2rem; color: var(--salvia); }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+    g:nth-child(3n) > .palma { animation: brisa 8s ease-in-out infinite alternate; } g:nth-child(6n) > .palma { animation-delay: -4s; }
+    .arara path { animation: planar 6s ease-in-out infinite alternate; }
+  }
+  @keyframes brisa { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  @keyframes planar { to { transform: translate(26px, -12px); } }
+  @media (min-width: 900px) {
+    .abre { grid-template-columns: 1fr 1.6fr; align-items: end; gap: 3rem; }
+    .mosaico { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; height: clamp(22rem, calc(100svh - 17rem), 33rem); }
+    .sala { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; } .foto { aspect-ratio: auto; }
+    .mario { grid-template-columns: 1fr 1.15fr; gap: 4rem; } .retratos { max-width: 27rem; width: 100%; }
+  }
+</style>

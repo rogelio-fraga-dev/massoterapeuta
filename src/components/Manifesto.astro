@@ -1,0 +1,28 @@
+---
+const frase = 'Em meio a tanta tecnologia e correria, existe algo que nenhuma máquina consegue substituir: o acolhimento, a sensibilidade e o poder de um toque feito com cuidado e intenção.';
+---
+<section class="manifesto escura" data-manifesto aria-label="O que acreditamos">
+  <div class="palco">
+    <div class="respiro" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="caixa frase">{frase.split(' ').map((p) => <><span data-palavra>{p}</span>{' '}</>)}</p>
+    <p class="ritmo" aria-hidden="true"><span>inspira</span><span>solta o ar</span></p>
+  </div>
+</section>
+<style>
+  .palco { position: relative; display: grid; place-items: center; align-content: center; gap: 1.75rem; min-height: min(86svh, 42rem); overflow: clip; text-align: center; padding-block: 4rem; }
+  .frase { position: relative; font-family: var(--titulo); font-weight: 300; font-size: clamp(1.5rem, min(3.1vw, 5.6svh), 2.6rem); line-height: 1.32; max-width: 25em; text-wrap: balance; }
+  .respiro, .respiro i { position: absolute; border-radius: 50%; }
+  .respiro { width: min(92vw, 78svh, 40rem); aspect-ratio: 1; top: 50%; left: 50%; translate: -50% -50%; }
+  .respiro i { inset: 0; background: var(--salvia); opacity: 0.3; }
+  .respiro i:nth-child(2) { inset: 13%; } .respiro i:nth-child(3) { inset: 27%; }
+  .ritmo { position: relative; display: grid; font-size: 1rem; color: var(--chama); }
+  .ritmo span { grid-area: 1 / 1; } .ritmo span + span { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .respiro i { animation: respirar 10s ease-in-out infinite; } .respiro i:nth-child(2) { animation-delay: 0.25s; } .respiro i:nth-child(3) { animation-delay: 0.5s; }
+    .ritmo span { animation: inspira 10s linear infinite; } .ritmo span + span { animation-name: solta; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ritmo { display: none; } }
+  @keyframes respirar { 0%, 100% { transform: scale(0.74); } 42% { transform: scale(1.06); } 50% { transform: scale(1.06); } }
+  @keyframes inspira { 0%, 38% { opacity: 1; } 46%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes solta { 0%, 42% { opacity: 0; } 50%, 90% { opacity: 1; } 98%, 100% { opacity: 0; } }
+</style>

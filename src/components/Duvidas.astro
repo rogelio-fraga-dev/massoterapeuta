@@ -1,0 +1,47 @@
+---
+import { cuidados, duvidas, site } from '../data/site';
+const visiveis = duvidas.filter((d) => site.rascunho || d.confirmado);
+---
+<section class="secao duvidas" id="duvidas">
+  <div class="caixa grade">
+    <div class="lado">
+      <h2>Antes de você vir</h2>
+      <div class="cuidados">
+        {cuidados.map((c, i) => (
+          <div>
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">{i === 0 ? <><circle cx="24" cy="24" r="18" fill="#dce3d1"/><path class="ponteiro" d="M24 24V12" /><path class="ponteiro curto" d="M24 24h8"/></> : <><path d="M24 5c9 12 13 18 13 25a13 13 0 0 1-26 0c0-7 4-13 13-25z" fill="#dce3d1"/><path class="agua" d="M12.5 29q6-4 11.500 0t11.500 0q0 13-11.500 13t-11.500-13z" /></>}</svg>
+            <h3>{c.quando}</h3>
+            <ul>{c.dicas.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div>
+      {visiveis.map((d, i) => (
+        <details open={i === 0} name="duvida">
+          <summary>{d.pergunta}</summary>
+          <p>{d.resposta} {!d.confirmado && <span class="confirmar">a confirmar</span>}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .duvidas { padding-top: 0; }
+  .grade { display: grid; gap: 2rem; }
+  .lado { display: grid; gap: 1.5rem; align-content: start; }
+  .cuidados { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .cuidados > div { background: var(--papel); border-radius: 1.4rem; padding: 1.2rem; display: grid; gap: 0.5rem; align-content: start; }
+  .cuidados ul { list-style: none; padding: 0; display: grid; gap: 0.35rem; line-height: 1.4; color: var(--texto-2); font-size: 1rem; }
+  .ponteiro { stroke: var(--salvia); stroke-width: 3; stroke-linecap: round; transform-origin: 24px 24px; } .curto { stroke: #d97b26; } .agua { fill: #8fa57c; }
+  details { border-bottom: 1.5px solid color-mix(in srgb, var(--salvia) 28%, transparent); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1rem; font-family: var(--titulo); font-size: 1.18rem; line-height: 1.3; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid var(--salvia); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.5s var(--calmo); }
+  details[open] summary::after { rotate: 225deg; }
+  details p { padding-bottom: 1.2rem; max-width: 40rem; color: var(--texto-2); }
+  @media (prefers-reduced-motion: no-preference) { .ponteiro { animation: girar 14s linear infinite; } .curto { animation-duration: 60s; } .agua { animation: balancar 4s ease-in-out infinite alternate; } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes balancar { from { transform: translateY(2px); } to { transform: translateY(-2px); } }
+  @media (min-width: 900px) { .grade { grid-template-columns: 1fr 1.35fr; gap: 4rem; } }
+</style>

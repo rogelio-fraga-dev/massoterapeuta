@@ -1,0 +1,23 @@
+---
+// Corpo de costas com volume e músculos. As cores vêm de .corpo-claro ou .corpo-escuro.
+import { ESPELHO, contorno, lado, musculos } from '../lib/corpo';
+interface Props { tom?: 'claro' | 'escuro' }
+const { tom = 'claro' } = Astro.props;
+const lados = [undefined, ESPELHO];
+---
+<g class={`silhueta ${tom}`}>
+  <ellipse class="pele" cx="200" cy="58" rx="33" ry="43" />
+  {lados.map((t) => <path class="pele" d={lado} transform={t} />)}
+  {lados.map((t) => <g class="musculos" transform={t}>{musculos.map((d) => <path d={d} />)}</g>)}
+  <path class="sombra" d="M200 108C199 190 201 270 200 352" />
+  <ellipse class="risco" cx="200" cy="58" rx="33" ry="43" />
+  {lados.map((t) => <path class="risco" d={contorno} transform={t} />)}
+</g>
+<style>
+  .pele { fill: url(#pele-claro); } .escuro .pele { fill: url(#pele-escuro); }
+  .musculos path { fill: url(#musculo-claro); stroke: #7f8d73; stroke-opacity: 0.35; stroke-width: 0.8; }
+  .escuro .musculos path { fill: url(#musculo-escuro); stroke: #a9b79a; stroke-opacity: 0.28; }
+  .sombra { fill: none; stroke: #4d5946; stroke-width: 2; opacity: 0.3; stroke-linecap: round; }
+  .risco { fill: none; stroke: #66735c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .escuro .risco { stroke: #c9d3ba; stroke-width: 1.4; } .escuro .sombra { stroke: #1b2119; opacity: 0.6; }
+</style>

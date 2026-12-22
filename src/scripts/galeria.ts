@@ -1,0 +1,65 @@
+// Galeria: setas, toque ou arrastar para o lado. Só o item do centro toca.
+const raiz = document.querySelector<HTMLElement>('[data-galeria]');
+if (raiz) {
+  const faixa = raiz.querySelector<HTMLElement>('[data-galeria-faixa]')!;
+  const itens = [...faixa.children] as HTMLElement[];
+  const volta = raiz.querySelector<HTMLButtonElement>('[data-galeria-volta]')!;
+  const vai = raiz.querySelector<HTMLButtonElement>('[data-galeria-vai]')!;
+  const conta = raiz.querySelector('[data-galeria-conta]')!;
+  const parado = matchMedia('(prefers-reduced-motion: reduce)');
+  let atual = Number(raiz.dataset.inicio) || 0;
+  let naTela = false;
+  const pausados = new WeakSet<HTMLVideoElement>();
+  const videoDe = (i: number) => itens[i].querySelector('video');
+
+  const posicao = (i: number) => itens[i].offsetLeft - faixa.offsetLeft - (faixa.clientWidth - itens[i].offsetWidth) / 2;
+  const ir = (i: number, suave = true) =>
+    faixa.scrollTo({ left: posicao(Math.max(0, Math.min(itens.length - 1, i))), behavior: suave && !parado.matches ? 'smooth' : 'instant' });
+
+  function tocar() {
+    itens.forEach((_, i) => {
+      const v = videoDe(i);
+      if (!v) return;
+      if (i === atual && naTela && !parado.matches && !pausados.has(v)) v.play().catch(() => {});
+      else if (i !== atual || !naTela) v.pause();
+    });
+  }
+  function marcar(i: number) {
+    atual = i;
+    itens.forEach((el, k) => el.classList.toggle('ativo', k === i));
+    conta.textContent = `${i + 1} de ${itens.length}`;
+    volta.disabled = i === 0;
+    vai.disabled = i === itens.length - 1;
+    tocar();
+  }
+  function maisPerto() {
+    const x = faixa.scrollLeft;
+    let melhor = 0;
+    itens.forEach((_, i) => { if (Math.abs(posicao(i) - x) < Math.abs(posicao(melhor) - x)) melhor = i; });
+    if (melhor !== atual) marcar(melhor);
+  }
+
+  volta.addEventListener('click', () => ir(atual - 1));
+  vai.addEventListener('click', () => ir(atual + 1));
+  let espera = 0;
+  faixa.addEventListener('scroll', () => { cancelAnimationFrame(espera); espera = requestAnimationFrame(maisPerto); }, { passive: true });
+  faixa.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    ir(atual + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  itens.forEach((li, i) => {
+    const v = videoDe(i);
+    v?.addEventListener('play', () => li.classList.add('tocando'));
+    v?.addEventListener('pause', () => li.classList.remove('tocando'));
+    li.addEventListener('click', () => {
+      if (i !== atual) return ir(i);
+      if (!v) return;
+      if (v.paused) { pausados.delete(v); v.play().catch(() => {}); } else { pausados.add(v); v.pause(); }
+    });
+  });
+  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; tocar(); }, { threshold: 0.35 }).observe(faixa);
+  new ResizeObserver(() => ir(atual, false)).observe(faixa);
+  ir(atual, false);
+  marcar(atual);
+}

@@ -1,0 +1,28 @@
+---
+import { depoimentos, site } from '../data/site';
+const exemplos = depoimentos.length === 0 && site.rascunho;
+const itens = exemplos ? [1, 2, 3].map((n) => ({ texto: `Aqui entra o depoimento ${n}, com as palavras do cliente e com autorização dele.`, nome: 'Primeiro nome' })) : depoimentos;
+---
+{itens.length > 0 && (
+  <section class="secao">
+    <div class="caixa">
+      <h2>Quem já passou por aqui</h2>
+      <ul>
+        {itens.map((d) => (
+          <li class:list={{ exemplo: exemplos }} data-surge>
+            <div class="balao">{exemplos && <span class="confirmar">EXEMPLO</span>}<p>{d.texto}</p></div>
+            <div class="quem"><span aria-hidden="true">{d.nome[0]}</span>{d.nome}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  ul { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 1.5rem; }
+  .balao { background: var(--papel); border-radius: 1.4rem 1.4rem 1.4rem 0.3rem; padding: 1.4rem 1.5rem; display: grid; gap: 0.7rem; justify-items: start; }
+  .exemplo .balao { background: none; border: 1.5px dashed color-mix(in srgb, var(--salvia) 60%, transparent); color: var(--texto-2); }
+  .quem { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.8rem; font-weight: 700; }
+  .quem span { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--chama); color: var(--folha); }
+  @media (min-width: 800px) { ul { grid-template-columns: repeat(3, 1fr); } li:nth-child(2) { margin-top: 2rem; } }
+</style>

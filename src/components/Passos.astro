@@ -1,0 +1,42 @@
+---
+const passos = [
+  ['Você me chama', 'Se quiser, já me conta o que está sentindo.'],
+  ['A gente combina', 'O serviço e um horário que caiba na sua rotina.'],
+  ['Você desacelera', 'Conversamos um pouco antes. Depois, é só relaxar.'],
+];
+---
+<section class="secao passos" data-passos>
+  <div class="caixa">
+    <h2>Marcar é simples</h2>
+    <ol>
+      {passos.map(([t, d], i) => (
+        <li data-surge>
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            {i === 0 && <><path class="balao" d="M22 14h76q12 0 12 12v26q0 12-12 12H50L34 80V64H22Q10 64 10 52V26q0-12 12-12z"/>{[42, 60, 78].map((x, k) => <circle class="digita" style={`--i:${k}`} cx={x} cy="39" r="5" />)}</>}
+            {i === 1 && <><rect class="balao" x="24" y="16" width="72" height="62" rx="10"/><path class="linha" d="M24 34h72M42 9v14M78 9v14"/><path class="certo" pathLength="1" d="M45 56l11 11 21-22"/></>}
+            {i === 2 && <><circle class="respira" cx="60" cy="45" r="34"/><circle class="respira r2" cx="60" cy="45" r="23"/><path class="gota" d="M60 31q14 14 0 28q-14 -14 0 -28z"/></>}
+          </svg>
+          <div><h3>{i + 1}. {t}</h3><p>{d}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .passos { padding-top: 0; }
+  ol { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 1rem; }
+  li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.1rem; align-items: center; background: var(--papel); border-radius: 1.4rem; padding: 1.25rem; }
+  li p { color: var(--texto-2); margin-top: 0.25rem; line-height: 1.5; }
+  .balao { fill: #dce3d1; } .digita { fill: var(--salvia); } .linha { fill: none; stroke: var(--salvia); stroke-width: 3.5; stroke-linecap: round; }
+  .certo { fill: none; stroke: #d97b26; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .respira { fill: #b1bc9c; opacity: 0.45; transform-origin: 60px 45px; } .gota { fill: #e08a35; }
+  @media (prefers-reduced-motion: no-preference) {
+    .digita { animation: digitar 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.18s); }
+    .certo { stroke-dasharray: 1; animation: marcar 3.6s var(--calmo) infinite; }
+    .respira { animation: respirar 6s ease-in-out infinite; } .r2 { animation-delay: 0.3s; }
+  }
+  @keyframes digitar { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-6px); opacity: 1; } }
+  @keyframes marcar { 0%, 12% { stroke-dashoffset: 1; } 40%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes respirar { 0%, 100% { transform: scale(0.8); } 45% { transform: scale(1.18); } }
+  @media (min-width: 900px) { ol { grid-template-columns: repeat(3, 1fr); } li { grid-template-columns: 1fr; justify-items: start; padding: 1.5rem; } li svg { width: 7.5rem; } }
+</style>

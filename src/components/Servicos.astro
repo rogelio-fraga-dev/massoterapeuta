@@ -1,0 +1,41 @@
+---
+import Figura from './Figura.astro';
+import Botao from './Botao.astro';
+import { servicos } from '../data/site';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+---
+<section class="secao" id="servicos">
+  <div class="caixa">
+    <h2>O que o seu corpo está pedindo hoje?</h2>
+    <div class="cartoes">
+      {servicos.map((s) => (
+        <article data-surge>
+          <div class="cena"><Figura tipo={s.figura} /></div>
+          <div class="info">
+            <h3>{s.nome}</h3>
+            <p class="chamada">{s.chamada}</p>
+            <p>{s.descricao}</p>
+            <dl>
+              <div><dt>Duração</dt><dd>{s.duracao}{(!s.duracao || !s.confirmado) && <span class="confirmar">a confirmar</span>}</dd></div>
+              <div><dt>A partir de</dt><dd>{s.precoDesde ? `R$ ${s.precoDesde}` : <span class="confirmar">a confirmar</span>}</dd></div>
+            </dl>
+            <Botao class="marcar" href={linkWhatsapp(mensagens.servico(s.nome))} icone="whatsapp" aria-label={`Agendar ${s.nome} pelo WhatsApp`}>Quero essa</Botao>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .cartoes { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  article { background: var(--papel); border-radius: 1.5rem; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .cena { height: clamp(8.5rem, 24svh, 11.5rem); background: linear-gradient(#dce3d1, #c9d3ba); }
+  .info { padding: 1.15rem 1.4rem 1.3rem; display: grid; gap: 0.5rem; align-content: start; justify-items: start; grid-template-rows: auto auto 1fr auto auto; font-size: 1rem; line-height: 1.55; }
+  .chamada { font-weight: 700; color: var(--salvia); }
+  dl { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 0.35rem; }
+  dt { font-size: 0.88rem; color: var(--texto-2); }
+  dd { margin: 0; font-weight: 700; display: flex; gap: 0.4rem; align-items: center; min-height: 1.7rem; }
+  .info :global(.marcar) { width: 100%; min-height: 3rem; }
+  @media (min-width: 640px) and (max-width: 899px) { article { grid-template: auto / 15rem 1fr; } .cena { height: 100%; } }
+  @media (min-width: 900px) { .cartoes { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import Botao from './Botao.astro';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+---
+<section class="secao presente" data-presente>
+  <div class="caixa grade">
+    <div class="texto">
+      <h2>Você também merece ser cuidado. E quem você ama também.</h2>
+      <p>Presentear com massagem é oferecer tempo, cuidado e bem-estar. Uma hora em que a única preocupação seja relaxar.</p>
+      <Botao href={linkWhatsapp(mensagens.presente)} icone="whatsapp">Quero presentear alguém</Botao>
+    </div>
+    <button class="cartao" type="button" data-cartao aria-label="Virar o vale-presente">
+      <span class="dentro">
+        <span class="face frente"><Logo completa /><small>vale-presente</small></span>
+        <span class="face verso"><em>Tem gente precisando muito mais de uma hora de descanso do que de outra coisa dentro de uma sacola.</em><small>Vale uma pausa no Espaço Bem-Estar</small></span>
+      </span>
+    </button>
+  </div>
+</section>
+<style>
+  .presente { --secao: clamp(3rem, min(6vw, 10svh), 5rem); background: var(--salvia); color: var(--claro); overflow: clip; }
+  .grade { display: grid; gap: 3.5rem; align-items: center; }
+  .texto { display: grid; gap: 1.5rem; justify-items: start; }
+  .texto p { max-width: 32rem; font-size: 1.12rem; color: #e8ece2; }
+  h2 { font-size: clamp(1.9rem, 3.8vw, 3.1rem); }
+  .cartao { background: none; border: 0; padding: 0; width: min(100%, 30rem); aspect-ratio: 8 / 5; perspective: 1400px; justify-self: center; }
+  .dentro { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.5s var(--calmo); }
+  .cartao:global(.virado) .dentro { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1.25rem; display: grid; place-items: center; align-content: center; gap: 1rem; padding: 1.75rem; box-shadow: 0 30px 60px -25px rgb(20 26 18 / 0.7); }
+  .frente { background: var(--folha); } .frente :global(.logo) { width: 46%; }
+  .verso { background: var(--nevoa); color: var(--texto); transform: rotateY(180deg); }
+  small { font-size: 0.95rem; opacity: 0.85; }
+  em { font-family: var(--titulo); font-style: normal; font-weight: 300; font-size: clamp(1.1rem, 2.4vw, 1.45rem); line-height: 1.35; text-wrap: balance; }
+  @media (min-width: 900px) { .grade { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+</style>

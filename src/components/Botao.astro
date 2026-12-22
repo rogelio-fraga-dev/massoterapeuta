@@ -1,0 +1,18 @@
+---
+import Icone from './Icone.astro';
+interface Props { href: string; icone?: 'whatsapp' | 'instagram'; tipo?: 'cheio' | 'linha'; class?: string; [k: string]: unknown }
+const { href, icone, tipo = 'cheio', class: classe, ...resto } = Astro.props;
+const externo = href.startsWith('http');
+---
+<a class:list={['botao', tipo, classe]} href={href} {...externo ? { target: '_blank', rel: 'noopener' } : {}} {...resto}>
+  {icone && <Icone nome={icone} />}<span><slot /></span>
+</a>
+<style>
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.7rem 1.5rem; border-radius: 99px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 0.35s, transform 0.5s var(--calmo), border-color 0.35s; }
+  .botao :global(svg) { flex: none; }
+  .cheio { background: var(--ambar); color: #231a0d; }
+  .cheio:hover { background: var(--ambar-claro); }
+  .linha { border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); }
+  .linha:hover { border-color: currentColor; }
+  .botao:active { transform: scale(0.975); }
+</style>

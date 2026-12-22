@@ -1,0 +1,28 @@
+---
+// Logo do Mario, traçada sobre a captura em midia-original/logo-captura.png. Não redesenhar.
+import logo from '../assets/logo.json';
+interface Props { completa?: boolean; animada?: boolean; class?: string }
+const { completa = false, animada = false, class: classe } = Astro.props;
+---
+<svg class:list={['logo', { animada }, classe]} viewBox={completa ? '14 11 79.4 81' : '14 11 79.4 56'} role="img" aria-label="Espaço Bem-Estar">
+  <g class="tracos" fill="none" stroke="#fdfdfb" stroke-width={logo.largura} stroke-linecap="round" stroke-linejoin="round">
+    {logo.tracos.map((d) => <path d={d} pathLength="1" />)}
+  </g>
+  <path class="chama" fill="#b1bc9c" d={logo.chama} />
+  {completa && <path fill="#e1e5dd" d={logo.espaco} />}
+  {completa && <path fill="#b1bc9c" d={logo.bemEstar} />}
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .animada .tracos path { stroke-dasharray: 1; animation: desenhar 2.6s var(--calmo) both; }
+    .animada .tracos path:nth-child(2), .animada .tracos path:nth-child(3) { animation-delay: 0.35s; }
+    .animada .tracos path:nth-child(4) { animation-delay: 0.7s; animation-duration: 3.4s; }
+    .animada .chama { transform-box: fill-box; transform-origin: 50% 80%; animation: acender 1.8s 2.2s var(--calmo) both; }
+  }
+  @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes acender {
+    from { opacity: 0; transform: scale(0.3); fill: #f6c48b; }
+    50% { opacity: 1; transform: scale(1.12); fill: #f6c48b; }
+    to { opacity: 1; transform: none; fill: #b1bc9c; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+const dias = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const [diaEscolhido, horaEscolhida] = [3, 18];
+---
+<section class="secao semana" data-semana>
+  <div class="caixa grade">
+    <div class="texto">
+      <h2>Sua semana tem 168 horas. Uma delas pode ser só sua.</h2>
+      <p>Massagem não muda a sua vida em 50 minutos. Ela muda a forma como você vive as outras 167 horas da semana.</p>
+    </div>
+    <div class="mapa" role="img" aria-label="As 168 horas da semana em pontos, com uma hora de quinta-feira acesa">
+      {dias.map((d, i) => (
+        <div class="dia"><span>{d}</span>{Array.from({ length: 24 }, (_, h) => <i class:list={{ sua: i === diaEscolhido && h === horaEscolhida }} style={`--d:${Math.hypot(h - horaEscolhida, (i - diaEscolhido) * 2.2).toFixed(1)}`}></i>)}</div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .semana { background: var(--nevoa-2); }
+  .grade { display: grid; gap: 2rem; align-items: center; }
+  .texto { display: grid; gap: 1rem; }
+  .texto p { max-width: 30rem; font-size: 1.1rem; }
+  .mapa { display: grid; gap: clamp(0.3rem, 1vw, 0.6rem); }
+  .dia { display: grid; grid-template-columns: 2.2rem repeat(24, 1fr); gap: clamp(0.15rem, 0.5vw, 0.35rem); align-items: center; }
+  .dia span { font-size: 0.85rem; color: var(--texto-2); }
+  i { aspect-ratio: 1; border-radius: 50%; background: var(--salvia); opacity: 0.32; }
+  .sua { background: #e08a35; opacity: 1; transform: scale(1.7); box-shadow: 0 0 0 0.35rem rgb(235 168 95 / 0.35), 0 0 1.4rem 0.4rem rgb(235 168 95 / 0.6); }
+  @media (prefers-reduced-motion: no-preference) {
+    .semana:global(.visivel) i:not(.sua) { animation: onda 5.5s ease-in-out infinite; animation-delay: calc(var(--d) * 0.13s); }
+    .sua { animation: pulsar 5.5s ease-in-out infinite; }
+  }
+  @keyframes onda { 0%, 45%, 100% { opacity: 0.28; } 14% { opacity: 0.9; } }
+  @keyframes pulsar { 0%, 100% { transform: scale(1.9); } 50% { transform: scale(1.5); } }
+  @media (min-width: 900px) { .grade { grid-template-columns: 1fr 1.25fr; gap: 4rem; } }
+</style>

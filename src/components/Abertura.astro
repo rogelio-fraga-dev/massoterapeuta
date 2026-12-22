@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/mario-centralizado.jpg';
+import logo from '../assets/logo.json';
+import Botao from './Botao.astro';
+import { folhaDePalmeira } from '../lib/folha';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+import { site } from '../data/site';
+const folha = folhaDePalmeira();
+const folhas = [
+  { c: 'f1', p: 0.35 }, { c: 'f2', p: 0.7 }, { c: 'f3', p: 1.15 }, { c: 'f4', p: 0.9 },
+];
+---
+<section class="abertura" id="inicio" data-abertura>
+  {folhas.map((f) => (
+    <div class:list={['folha', f.c]} data-folha={f.p} aria-hidden="true">
+      <svg viewBox="-10 -170 430 420"><path d={folha} /></svg>
+    </div>
+  ))}
+  <div class="caixa grade">
+    <div class="texto">
+      <h1>Às vezes, cuidar de você é simplesmente parar por 50 minutos.</h1>
+      <p>Massagem no {site.nome}, em {site.cidade}. Quem te recebe e te atende, do começo ao fim, sou eu, o Mario.</p>
+      <div class="acoes">
+        <Botao href={linkWhatsapp(mensagens.geral)} icone="whatsapp">Agendar pelo WhatsApp</Botao>
+        <Botao href="#corpo" tipo="linha">Onde dói?</Botao>
+      <button class="ouvir" type="button" data-trilha aria-pressed="false">
+        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="tocar" d="M18 14.5l12 7.5-12 7.5z" fill="currentColor"/><path class="pausar" d="M17 15h3.4v14H17zM23.6 15H27v14h-3.4z" fill="currentColor"/></svg>
+        <span data-trilha-texto>Ouvir com música</span>
+      </button>
+      </div>
+    </div>
+    <div class="retrato">
+      <svg class="lotus" viewBox="14 11 79.4 56" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round">{logo.tracos.map((d) => <path d={d} pathLength="1" />)}</g>
+      </svg>
+      <div class="petala" data-petala>
+        <Image src={foto} alt="Mario sorrindo, sentado de pernas cruzadas sobre a maca, diante do mural de palmeiras do estúdio" widths={[360, 492]} sizes="(min-width: 900px) 26rem, 62vw" loading="eager" fetchpriority="high" quality={88} />
+      </div>
+      <span class="luz" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+<style>
+  .abertura { position: relative; isolation: isolate; overflow: clip; background: var(--salvia); color: var(--claro); }
+  .grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-items: center; padding-block: 1.75rem 0; }
+  .texto { display: grid; gap: 1.15rem; justify-items: start; position: relative; z-index: 2; }
+  h1 { font-size: clamp(2.1rem, min(4.5vw, 8.6svh), 4rem); line-height: 1.1; }
+  .texto p { font-size: 1.12rem; max-width: 32rem; color: #e8ece2; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .ouvir { display: inline-flex; align-items: center; gap: 0.75rem; background: none; border: 0; padding: 0.2rem 0.6rem 0.2rem 0; font-weight: 600; }
+  .ouvir svg { width: 2.6rem; height: 2.6rem; }
+  .ouvir .pausar, .ouvir[aria-pressed='true'] .tocar { display: none; }
+  .ouvir[aria-pressed='true'] .pausar { display: block; }
+  .ouvir circle { transition: stroke 0.4s; }
+  .ouvir:hover circle { stroke: var(--ambar); }
+  /* A foto e a lótus dividem o mesmo eixo: tudo parte do centro do .retrato */
+  .retrato { --alt: min(27rem, 78vw); position: relative; display: grid; justify-items: center; align-items: end; width: 100%; height: var(--alt); }
+  .petala { height: 100%; aspect-ratio: 492 / 617; clip-path: url(#forma-petala); background: var(--folha-2); }
+  .petala :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .lotus { position: absolute; left: 50%; bottom: calc(var(--alt) * 0.03); translate: -50% 0; width: calc(var(--alt) * 1.42); max-width: none; height: auto; color: #dfe6cf; opacity: 0.75; z-index: -1; overflow: visible; }
+  .luz { position: absolute; left: calc(50% - var(--alt) * 0.52); top: 34%; width: calc(var(--alt) * 0.5); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(246 178 104 / 0.5), transparent); mix-blend-mode: screen; pointer-events: none; }
+  .folha { position: absolute; width: clamp(14rem, 32vw, 30rem); z-index: -1; pointer-events: none; }
+  .folha svg { overflow: visible; transform-origin: 0 40%; }
+  .folha path { fill: var(--folha-2); }
+  .f1 { right: -4%; top: -3rem; rotate: 158deg; opacity: 0.3; }
+  .f2 { left: -5%; bottom: 3rem; rotate: -34deg; opacity: 0.36; }
+  .f3 { left: -3%; bottom: -7rem; rotate: -8deg; opacity: 0.5; }
+  .f4 { right: -7%; bottom: -3rem; rotate: 205deg; opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lotus path { stroke-dasharray: 1; animation: desenhar 3.4s 0.2s var(--calmo) both; }
+    .luz { animation: lampada 7s ease-in-out infinite alternate; }
+    .folha svg { animation: brisa 9s ease-in-out infinite alternate; }
+    .f2 svg { animation-duration: 11s; animation-delay: -4s; } .f3 svg { animation-duration: 8s; animation-delay: -2s; } .f4 svg { animation-duration: 12s; animation-delay: -6s; }
+  }
+  @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes lampada { from { opacity: 0.55; } to { opacity: 1; } }
+  @keyframes brisa { from { transform: rotate(-3.5deg); } to { transform: rotate(4deg); } }
+  @media (min-width: 900px) {
+    .grade { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); height: clamp(26rem, calc(100svh - 7rem), 44rem); gap: 2rem; padding-top: 1rem; }
+    .texto { padding-bottom: 2rem; }
+    .retrato { --alt: min(33rem, calc(100svh - 9.5rem), 36vw); align-self: end; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/mulish';
+import '../styles/global.css';
+import Defs from '../components/Defs.astro';
+import Topo from '../components/Topo.astro';
+import Abertura from '../components/Abertura.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Servicos from '../components/Servicos.astro';
+import Corpo from '../components/Corpo.astro';
+import Galeria from '../components/Galeria.astro';
+import Semana from '../components/Semana.astro';
+import Espaco from '../components/Espaco.astro';
+import Passos from '../components/Passos.astro';
+import Presente from '../components/Presente.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Agendar from '../components/Agendar.astro';
+import Instagram from '../components/Instagram.astro';
+import Local from '../components/Local.astro';
+import Rodape from '../components/Rodape.astro';
+import { arquivo } from '../lib/url';
+import { site } from '../data/site';
+const titulo = 'Massagem em Catalão – GO | Espaço Bem-Estar, com Mario';
+const descricao = 'Massagem no Espaço Bem-Estar, em Catalão – GO. Uma pausa para o corpo respirar e a mente desacelerar. Agende com o Mario pelo WhatsApp.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#545f4e" />
+    {site.rascunho && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={arquivo('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    {site.url && <link rel="canonical" href={site.url} />}
+    {site.url && <meta property="og:url" content={site.url} />}
+  </head>
+  <body>
+    <Defs />
+    <a class="oculto pular" href="#servicos">Pular para os serviços</a>
+    {site.rascunho && <p class="faixa">Rascunho para aprovação. O que está “a confirmar” depende do Mario.</p>}
+    <Topo />
+    <main>
+      <Abertura />
+      <Manifesto />
+      <Servicos />
+      <Corpo />
+      <Galeria />
+      <Semana />
+      <Espaco />
+      <Passos />
+      <Presente />
+      <Depoimentos />
+      <Duvidas />
+      <Agendar />
+      <Instagram />
+      <Local />
+    </main>
+    <Rodape />
+    <script>
+      import '../scripts/contato';
+      import '../scripts/trilha';
+      import '../scripts/corpo';
+      import '../scripts/galeria';
+      import '../scripts/conversa';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
+<style>
+  .faixa { background: var(--folha); color: var(--claro-2); text-align: center; font-size: 0.9rem; line-height: 1.4; padding: 0.3rem 1rem; }
+  .pular:focus { position: fixed; z-index: 50; left: 1rem; top: 1rem; width: auto; height: auto; clip-path: none; padding: 0.6rem 1.2rem; background: #fff; color: var(--folha); border-radius: 99px; }
+</style>
