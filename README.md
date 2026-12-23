@@ -27,7 +27,7 @@ Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horá
 ## Publicação
 
 - **Prévia:** cada push na `main` confere, monta e publica o site em https://rogelio-fraga-dev.github.io/massoterapeuta/ por `.github/workflows/previa.yml`.
-- **Site final:** Vercel. O plano gratuito deles é só para uso não comercial.
+- **Site final:** Cloudflare (projeto `omarioterapeuta`, configurado em `wrangler.jsonc`). Cada push na `main` também publica lá.
 
 ## Pastas
 

@@ -1,0 +1,8 @@
+{
+  // Cloudflare: publica a pasta dist, sem código de servidor. O nome precisa ser igual ao do projeto no painel.
+  "name": "omarioterapeuta",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": false
+}
