@@ -17,13 +17,15 @@ Respondidas em 23/12/2026. O que ele respondeu já está em `src/data/site.ts`.
 ## Falta ele responder
 
 1. Que roupa ele orienta a pessoa a usar, e se muda na Thai.
-2. Se quem aparece nos vídeos autorizou o uso no site (há tatuagens visíveis).
-3. Se tem vídeo de Thai com a pessoa vestida e sem mostrar o rosto.
+
+Vídeos: em 23/12/2026 ficou confirmado que todos os das pastas de vídeos estão autorizados para postar.
 
 ## Para ele aprovar vendo o site
 
 - Textos do mapa do corpo ("Onde está pesando?") e do cartão da Thai
 - Como citar a fisioterapia
+- "Por que fazer massagem?": como a pessoa chega e o que leva de cada uma (`motivos` e `entrega`)
+- "Uma vez por semana ou duas por mês?": para quem ele indica cada ritmo (`ritmos`)
 
 ## Avaliações do Google
 

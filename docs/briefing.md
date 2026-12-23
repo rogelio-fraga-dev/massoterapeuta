@@ -16,7 +16,7 @@
 - Sem promessa de cura. O mapa do corpo fala em aliviar tensão por um tempo e orienta procurar um profissional de saúde quando a dor é forte. Base: [NCCIH](https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know), que cita alívio de curto prazo para pescoço, ombros e lombar.
 - Avaliações: só trechos públicos do Google, com as palavras de quem escreveu, primeiro nome e link para a página original.
 - Do portfólio, não usar "eliminação de toxinas", "tratamento para fascite plantar", "modelagem corporal" nem "prevenção de lesões".
-- `midia-original/nao-publicar/` e `midia-original/recebido-*/` ficam fora do git: têm rosto de cliente e áudios do Mario, e o repositório é público. Vídeos com rosto de cliente (`so-com-autorizacao/`) só entram com autorização da pessoa.
+- `midia-original/nao-publicar/` e `midia-original/recebido-*/` ficam fora do git: têm rosto de cliente e áudios do Mario, e o repositório é público. Em 23/12/2026 ficou confirmado que todos os vídeos dessas pastas estão autorizados para postar no site.
 - Música: trilha original gerada para o site, sem direitos de terceiros. Toca de cara quando o navegador deixa; senão, no primeiro toque.
 
 ## Frases do Mario usadas no site

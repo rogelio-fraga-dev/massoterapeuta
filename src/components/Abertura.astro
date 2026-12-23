@@ -31,7 +31,7 @@ const folhas = [
       </div>
     </div>
     <div class="retrato">
-      <svg class="lotus" viewBox="14 11 79.4 56" aria-hidden="true">
+      <svg class="lotus" data-lotus viewBox="14 11 79.4 56" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round">{logo.tracos.map((d) => <path d={d} pathLength="1" />)}</g>
       </svg>
       <div class="petala" data-petala>
@@ -68,12 +68,14 @@ const folhas = [
   .f3 { left: -3%; bottom: -7rem; rotate: -8deg; opacity: 0.5; }
   .f4 { right: -7%; bottom: -3rem; rotate: 205deg; opacity: 0.5; }
   @media (prefers-reduced-motion: no-preference) {
-    .lotus path { stroke-dasharray: 1; animation: desenhar 3.4s 0.2s var(--calmo) both; }
+    .lotus path { stroke-dasharray: 1; animation: desenhar 3.4s 0.2s var(--calmo) both; } .lotus:global(.espera) path { animation: none; stroke-dashoffset: 1; }
+    .lotus { will-change: scale, opacity; transform-origin: 50% 100%; animation: abrir-flor 6s 3.4s ease-in-out infinite alternate; }
     .luz { animation: lampada 7s ease-in-out infinite alternate; }
-    .folha svg { animation: brisa 9s ease-in-out infinite alternate; }
+    .folha svg { will-change: transform; animation: brisa 9s ease-in-out infinite alternate; }
     .f2 svg { animation-duration: 11s; animation-delay: -4s; } .f3 svg { animation-duration: 8s; animation-delay: -2s; } .f4 svg { animation-duration: 12s; animation-delay: -6s; }
   }
   @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes abrir-flor { to { scale: 1.06; opacity: 0.95; } }
   @keyframes lampada { from { opacity: 0.55; } to { opacity: 1; } }
   @keyframes brisa { from { transform: rotate(-3.5deg); } to { transform: rotate(4deg); } }
   @media (max-width: 899px) { .acoes { gap: 0.6rem; } .ouvir { gap: 0.5rem; padding-right: 0; } .acoes :global(.linha) { padding-inline: 1.25rem; } }

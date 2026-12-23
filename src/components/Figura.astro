@@ -9,7 +9,7 @@ const onda = (y: number) => `M20 ${y}${Array.from({ length: 9 }, (_, i) => `q26 
 const pontos = [[200, 122], [152, 152], [248, 152], [178, 196], [226, 216], [184, 246]];
 const copos = [[174, 160], [226, 160], [170, 200], [230, 200], [174, 240], [226, 240]];
 ---
-<svg class={`figura ${tipo}`} viewBox="50 98 300 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class={`figura ${tipo}`} data-figura viewBox="50 98 300 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   {tipo !== 'alongar' && <Silhueta />}
   {tipo === 'ondas' && <g clip-path="url(#recorte-costas)" fill="none">{[150, 176, 202, 228, 254].map((y, i) => <path class="onda" style={`--i:${i}`} d={onda(y)} />)}</g>}
   {tipo === 'pontos' && pontos.map(([x, y], i) => <g class="ponto" style={`--i:${i}`}><circle class="halo" cx={x} cy={y} r="17" /><circle class="nucleo" cx={x} cy={y} r="8" /><circle class="onda-ponto" cx={x} cy={y} r="8" /></g>)}
@@ -37,6 +37,9 @@ const copos = [[174, 160], [226, 160], [170, 200], [230, 200], [174, 240], [226,
     .copo { animation: subir 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.4s); }
     .marca { animation: corar 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.4s); }
   }
+  /* No celular o cartão ocupa a tela inteira: o movimento precisa ser maior para ser notado */
+  @media (max-width: 899px) { .onda { stroke-width: 7; opacity: 0.92; } .arco { stroke-width: 6.5; opacity: 1; } .fino { stroke-width: 4.5; opacity: 0.85; } .vidro { stroke-width: 3; } .copo { animation-name: subir-mais; } .halo { opacity: 0.55; } .onda-ponto { stroke-width: 3; } }
+  @keyframes subir-mais { 50% { transform: translateY(-12px) scale(1.22); } }
   @keyframes alongar { 0%, 50%, 100% { transform: none; } 22% { transform: rotate(-9deg) scaleY(1.07); } 74% { transform: rotate(9deg) scaleY(1.07); } }
   @keyframes percorrer { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes correr { to { transform: translateX(-104px); } }

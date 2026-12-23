@@ -4,7 +4,7 @@ const lugar = encodeURIComponent(site.mapa);
 ---
 <section class="local" id="local">
   <div class="caixa">
-    <div class="quadro">
+    <div class="quadro" data-surge>
       <iframe title={`Mapa: ${site.endereco.join(', ')}`} src={`https://www.google.com/maps?q=${lugar}&output=embed&hl=pt-BR`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <div class="ficha">
         <h2>Onde fica</h2>

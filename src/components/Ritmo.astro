@@ -1,0 +1,89 @@
+---
+// O mês em uma linha: a tensão sobe com a rotina e cai em cada sessão. Desenho ilustrativo, não é medida.
+import Botao from './Botao.astro';
+import { pacotes, ritmos } from '../data/site';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+const [x0, x1, alto, baixo] = [20, 620, 40, 318];
+const px = (dia: number) => x0 + ((x1 - x0) * dia) / 28;
+const py = (tensao: number) => baixo - (baixo - alto) * tensao;
+function mes(dias: number[]) {
+  let nivel = 0.8;
+  const linha: string[] = [];
+  const marcas: { x: number; y: number }[] = [];
+  for (let dia = 0; dia <= 28; dia += 0.5) {
+    if (dias.includes(dia - 0.5)) { nivel *= 0.2; marcas.push({ x: px(dia), y: py(nivel) }); }
+    else nivel += (0.97 - nivel) * 0.043;
+    linha.push(`${px(dia).toFixed(1)} ${py(nivel).toFixed(1)}`);
+  }
+  return { linha: `M${linha.join('L')}`, marcas };
+}
+const opcoes = ritmos.map((r) => ({ ...r, ...mes(r.dias), pacote: pacotes.find((p) => p.sessoes === r.sessoes)! }));
+const inicial = opcoes.length - 1;
+const area = (linha: string) => `${linha}L${x1} ${baixo + 12}L${x0} ${baixo + 12}Z`;
+---
+<section class="secao ritmo" id="ritmo" data-ritmo>
+  <div class="caixa grade">
+    <div class="texto">
+      <h2>Uma vez por semana ou duas por mês?</h2>
+      <p data-surge>Massagem não muda a sua vida em 50 minutos. Ela muda a forma como você vive as outras 167 horas da semana.</p>
+      <div class="escolha" role="group" aria-label="De quanto em quanto tempo" data-surge>
+        {opcoes.map((o, i) => <button type="button" data-ritmo-botao data-linha={o.linha} data-area={area(o.linha)} aria-pressed={i === inicial ? 'true' : 'false'}>{o.botao}</button>)}
+      </div>
+      <div class="paineis">
+        {opcoes.map((o, i) => (
+          <div class:list={['painel', { ativo: i === inicial }]} data-ritmo-painel>
+            <h3>{o.titulo}</h3>
+            <p>{o.texto}</p>
+            <p class="preco"><b>R$ {o.pacote.total}</b>{o.sessoes === 1 ? 'a sessão' : `${o.sessoes} sessões, R$ ${o.pacote.cada} cada`}</p>
+            <Botao href={linkWhatsapp(mensagens.pacote(o.sessoes))} icone="whatsapp">{o.sessoes === 1 ? 'Quero marcar' : 'Quero esse ritmo'}</Botao>
+          </div>
+        ))}
+      </div>
+    </div>
+    <figure data-surge>
+      <svg viewBox="0 0 640 372" role="img" aria-label="Desenho de um mês: a tensão do corpo sobe com a rotina e cai a cada sessão. Com uma sessão por semana, ela fica mais baixa o mês inteiro.">
+        <defs>
+          <linearGradient id="cor-tensao" gradientUnits="userSpaceOnUse" x1="0" y1={alto} x2="0" y2={baixo}><stop offset="0" stop-color="#d9731c" /><stop offset=".5" stop-color="#d9a55a" /><stop offset="1" stop-color="#6f8a5b" /></linearGradient>
+          <linearGradient id="cor-area" gradientUnits="userSpaceOnUse" x1="0" y1={alto} x2="0" y2={baixo}><stop offset="0" stop-color="#eb8f3c" stop-opacity=".6" /><stop offset=".55" stop-color="#ebc48a" stop-opacity=".4" /><stop offset="1" stop-color="#9db488" stop-opacity=".35" /></linearGradient>
+        </defs>
+        {[0, 7, 14, 21, 28].map((d) => <path class="guia" d={`M${px(d)} ${alto - 12}V${baixo + 12}`} />)}
+        {[1, 2, 3, 4].map((s) => <text x={px(s * 7 - 3.5)} y="360" text-anchor="middle">{s}ª semana</text>)}
+        <path class="area" data-ritmo-area d={area(opcoes[inicial].linha)} />
+        <path class="linha" data-ritmo-linha d={opcoes[inicial].linha} />
+        <path class="passeio" data-ritmo-linha pathLength="100" d={opcoes[inicial].linha} />
+        {opcoes.map((o, i) => (
+          <g class:list={['sessoes', { ativo: i === inicial }]} data-ritmo-sessoes>
+            {o.marcas.map((s, k) => <g class="sessao" style={`--k:${k}`}><circle class="onda" cx={s.x} cy={s.y} r="13" /><circle cx={s.x} cy={s.y} r="13" /><path d={`M${s.x - 5.5} ${s.y}l4 4.500 7.500-8.500`} /></g>)}
+          </g>
+        ))}
+        <text class="nivel" x="28" y="26">mais tensão</text>
+      </svg>
+      <figcaption><span></span>sessão com o Mario. O desenho é só uma ideia: cada corpo responde de um jeito, e o ritmo certo a gente vê junto.</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .ritmo { background: var(--nevoa-2); }
+  .grade { display: grid; gap: 1.75rem; align-items: center; }
+  .texto { display: grid; gap: 1rem; } .texto > p { max-width: 32rem; }
+  .escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; padding: 0.3rem; border-radius: 99px; background: var(--papel); margin-top: 0.3rem; }
+  .escolha button { min-height: 2.9rem; padding: 0.3rem; border: 0; border-radius: 99px; background: none; font-weight: 600; font-size: clamp(0.9rem, 4vw, 1.02rem); line-height: 1.2; white-space: nowrap; transition: background-color 0.4s, color 0.4s; }
+  .escolha button[aria-pressed='true'] { background: var(--salvia); color: #fff; }
+  .paineis { display: grid; } .painel { grid-area: 1 / 1; display: grid; gap: 0.5rem; justify-items: start; align-content: start; visibility: hidden; opacity: 0; translate: 0 10px; transition: opacity 0.5s, translate 0.6s var(--calmo), visibility 0.5s; } .painel:global(.ativo) { visibility: visible; opacity: 1; translate: none; }
+  .painel > p { color: var(--texto-2); } .painel .preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-bottom: 0.4rem; } .preco b { font-family: var(--titulo); font-weight: 400; font-size: 1.6rem; line-height: 1.3; color: var(--texto); white-space: nowrap; }
+  figure { margin: 0; background: var(--papel); border-radius: 1.5rem; padding: 1rem 0.9rem 1.1rem; display: grid; gap: 0.6rem; }
+  figure svg { width: 100%; height: auto; }
+  text { font-family: var(--corpo); font-size: 22px; fill: var(--texto-2); } .nivel { fill: #a8530f; font-weight: 700; }
+  .guia { stroke: var(--salvia); stroke-opacity: 0.18; stroke-width: 1.5; stroke-dasharray: 4 6; }
+  .area { fill: url(#cor-area); } .linha { fill: none; stroke: url(#cor-tensao); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+  .passeio { fill: none; stroke: var(--folha); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 0.01 99.99; opacity: 0; }
+  .sessao { opacity: 0; scale: 0.2; transform-box: fill-box; transform-origin: center; transition: opacity 0.35s, scale 0.5s var(--calmo); } .sessoes:global(.ativo) .sessao { opacity: 1; scale: 1; transition-delay: calc(0.55s + var(--k) * 0.14s); }
+  .sessao circle { fill: var(--salvia); stroke: var(--papel); stroke-width: 3; } .sessao path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .sessao .onda { fill: none; stroke: var(--salvia); opacity: 0; transform-box: fill-box; transform-origin: center; }
+  figcaption { font-size: 0.94rem; line-height: 1.45; color: var(--texto-2); padding-inline: 0.4rem; } figcaption span { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.45rem; border-radius: 50%; background: var(--salvia); vertical-align: -0.05rem; }
+  @media (prefers-reduced-motion: no-preference) { .passeio { animation: passear 7s linear infinite; } .sessoes:global(.ativo) .onda { animation: pulsar 2.8s ease-out infinite; animation-delay: calc(var(--k) * 0.35s); } }
+  @keyframes passear { 0% { stroke-dashoffset: 0; opacity: 0; } 6%, 92% { opacity: 1; } 100% { stroke-dashoffset: -99; opacity: 0; } }
+  @keyframes pulsar { 0% { transform: scale(1); opacity: 0.8; } 75%, 100% { transform: scale(2.3); opacity: 0; } }
+  /* No celular o desenho vem logo abaixo dos botões, para ver a linha mudar ao tocar */
+  @media (max-width: 899px) { .grade { gap: 1.1rem; } .texto { display: contents; } .paineis { order: 1; } }
+  @media (min-width: 900px) { .grade { grid-template-columns: 1fr 1.3fr; gap: 4rem; } text { font-size: 15px; } figure { padding: 1.4rem 1.4rem 1.3rem; } }
+</style>

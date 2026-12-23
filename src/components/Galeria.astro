@@ -5,7 +5,7 @@ import { arquivo } from '../lib/url';
 <section class="secao galeria" id="galeria" data-galeria data-inicio={galeriaInicio}>
   <div class="caixa topo-galeria">
     <h2>Um pouco do meu trabalho</h2>
-    <div class="setas">
+    <div class="setas" data-surge>
       <span data-galeria-conta aria-live="polite">{galeriaInicio + 1} de {galeria.length}</span>
       <button type="button" class="pausa" data-galeria-pausa aria-pressed="false" aria-label="Pausar os vídeos da galeria"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="p1" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button>
       <button type="button" data-galeria-volta aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -57,7 +57,7 @@ import { arquivo } from '../lib/url';
   .sinal { position: absolute; inset: 0; margin: auto; transition: opacity 0.4s; }
   li:global(.tocando) .sinal { opacity: 0; }
   .ver { position: absolute; right: 0.7rem; top: 0.7rem; z-index: 1; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--ambar); color: #231a0d; opacity: 0; transition: opacity 0.4s; }
-  li:global(.ativo) .ver { opacity: 1; } li:global(.ativo) .sinal { opacity: 0; }
+  li:global(.ativo) .ver { opacity: 1; } li:global(.ativo) .sinal { opacity: 0; } li:global(.ativo) video:global([data-bloqueado]) ~ .sinal { opacity: 1; }
   dialog { position: fixed; inset: 0; margin: auto; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0.8rem; background: rgb(24 30 22 / 0.95); color: #fff; }
   dialog[open] { display: grid; grid-template-rows: 1fr auto auto; gap: 0.7rem; justify-items: center; align-items: center; }
   .tela { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; }

@@ -11,11 +11,11 @@ const inicial = zonas[0];
     <header>
       <h2>Onde está pesando?</h2>
       <p>Toque na região e veja onde a massagem trabalha.</p>
-      <div class="botoes" role="group" aria-label="Região do corpo">
+      <div class="botoes" data-surge role="group" aria-label="Região do corpo">
         {zonas.map((z) => <button type="button" data-zona-botao={z.id} aria-pressed={z === inicial ? 'true' : 'false'}>{z.botao}</button>)}
       </div>
     </header>
-    <div class="palco">
+    <div class="palco" data-surge="foto">
       <svg data-corpo-svg viewBox={regioes[inicial.id].vista} aria-hidden="true">
         <Silhueta tom="escuro" />
         {zonas.map((z) => (
@@ -52,8 +52,9 @@ const inicial = zonas[0];
   .grade { display: grid; gap: 1.5rem; }
   header { display: grid; gap: 0.9rem; align-content: start; }
   header p { color: var(--claro-2); }
-  .botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
-  .botoes button { min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 99px; background: none; border: 1.5px solid rgb(255 255 255 / 0.3); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+  /* 7 regiões: a primeira ocupa a linha inteira e as outras seis fecham em pares */
+  .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.4rem; } .botoes button:first-child { grid-column: span 2; }
+  .botoes button { min-height: 2.9rem; padding: 0.4rem 0.5rem; line-height: 1.25; white-space: nowrap; border-radius: 99px; background: none; border: 1.5px solid rgb(255 255 255 / 0.3); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
   .botoes button:hover { border-color: var(--chama); }
   .botoes button[aria-pressed='true'] { background: var(--ambar); border-color: var(--ambar); color: #231a0d; font-weight: 700; }
   .palco { position: relative; border-radius: 1.75rem; overflow: hidden; background: radial-gradient(circle at 50% 42%, #46523f, #2b3428 72%); height: min(24rem, 92vw); }
@@ -79,6 +80,8 @@ const inicial = zonas[0];
   @keyframes esfriar { 0%, 15%, 100% { opacity: 0.36; } 65%, 80% { opacity: 0.04; } }
   @keyframes deslizar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+  @media (min-width: 600px) and (max-width: 899px) { .botoes { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 900px) and (max-width: 1099px) { .botoes button { font-size: 0.95rem; } }
   @media (min-width: 900px) {
     .grade { grid-template-columns: 1fr 1.1fr 1.15fr; gap: 2.5rem; align-items: center; }
     .palco { height: min(32rem, calc(100svh - 11rem)); min-height: 24rem; }

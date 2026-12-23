@@ -1,0 +1,68 @@
+---
+// Por que fazer: uma linha que começa tensa e termina calma, uma para cada massagem.
+import { entrega, motivos } from '../data/site';
+const suave = (t: number) => t * t * (3 - 2 * t);
+/** Dentes curtos à esquerda viram uma onda longa à direita. `i` muda o desenho de cada linha. */
+function linha(i: number) {
+  let fase = i * 1.3;
+  const pontos: string[] = [];
+  for (let x = 6; x <= 594; x += 4) {
+    const t = suave(Math.min(1, Math.max(0, (x - 110) / 330)));
+    fase += (4 * 2 * Math.PI) / (22 + i * 3 + t * 170);
+    const dente = (2 / Math.PI) * Math.asin(Math.sin(fase)) * (0.72 + 0.28 * Math.sin(x * 0.21 + i));
+    pontos.push(`${x} ${(48 + (dente * (1 - t) + Math.sin(fase) * t) * (34 - 20 * t)).toFixed(1)}`);
+  }
+  return `M${pontos.join('L')}`;
+}
+---
+<section class="secao porque" id="por-que">
+  <svg class="oculto" aria-hidden="true"><linearGradient id="cor-linha" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset=".12" stop-color="#f4a552" /><stop offset=".7" stop-color="#e4ecd6" /></linearGradient></svg>
+  <div class="caixa">
+    <header>
+      <h2>Por que fazer massagem?</h2>
+      <p data-surge>Porque o corpo guarda o que o dia deixa. Cada massagem cuida disso de um jeito.</p>
+    </header>
+    <ul class="motivos">
+      {motivos.map((m, i) => (
+        <li data-viu>
+          <h3>{m.nome}</h3>
+          <p class="chega"><b>Você chega</b>{m.chega}</p>
+          <svg viewBox="0 0 600 96" aria-hidden="true"><path class="traco" pathLength="100" d={linha(i)} /><path class="luz" pathLength="100" d={linha(i)} style={`--i:${i}`} /></svg>
+          <p class="leva"><b>Você leva</b>{m.leva}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="entrega">
+      <h3 data-surge>Em toda sessão, eu entrego</h3>
+      <dl>{entrega.map((e) => <div data-surge><dt>{e.titulo}</dt><dd>{e.texto}</dd></div>)}</dl>
+    </div>
+  </div>
+</section>
+<style>
+  .porque { background: var(--salvia); color: var(--claro); overflow: clip; }
+  header { display: grid; gap: 0.7rem; } header p { max-width: 34rem; font-size: 1.1rem; color: #e8ece2; }
+  .motivos { list-style: none; padding: 0; margin-top: 1.5rem; }
+  li { display: grid; gap: 0.35rem; padding-block: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.2); }
+  li h3 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+  li p { line-height: 1.5; } li b { display: block; font-size: 0.92rem; line-height: 1.4; } .chega b { color: var(--ambar-claro); } .leva b { color: #d6e0c2; }
+  li svg { width: 100%; height: auto; overflow: visible; margin-block: 0.3rem; }
+  li path { fill: none; stroke: url(#cor-linha); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  li .luz { stroke: #fff; stroke-width: 13; stroke-dasharray: 0.01 99.99; opacity: 0; }
+  .entrega { display: grid; gap: 1.1rem; margin-top: 0.5rem; padding: 1.5rem; border-radius: 1.4rem; background: var(--folha-2); }
+  .entrega h3 { font-weight: 300; font-size: 1.5rem; }
+  dl { display: grid; gap: 1.1rem 2rem; } dt { font-weight: 700; } dd { margin: 0.15rem 0 0; line-height: 1.5; color: var(--claro-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.movimento) .traco { stroke-dasharray: 100 101; stroke-dashoffset: 100.5; }
+    :global(.movimento) .chega, :global(.movimento) .leva, :global(.movimento) li h3 { opacity: 0; translate: -1.5rem 0; transition: opacity 0.9s, translate 0.9s var(--calmo); } :global(.movimento) .leva { translate: 1.5rem 0; transition-delay: 1.3s; }
+    :global(.movimento) .viu :is(.chega, .leva, h3) { opacity: 1; translate: none; }
+    :global(.movimento) .viu .traco { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s 0.25s cubic-bezier(0.45, 0.05, 0.35, 1); }
+    :global(.movimento) .viu .luz { animation: caminhar 6s 2.6s linear infinite; }
+  }
+  @keyframes caminhar { 0% { stroke-dashoffset: 0; opacity: 0; } 8% { opacity: 0.95; } 85% { opacity: 0.95; } 100% { stroke-dashoffset: -99; opacity: 0; } }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(3, 1fr); } .entrega { padding: 1.75rem 2rem; } }
+  @media (min-width: 900px) {
+    header { grid-template-columns: auto 1fr; align-items: end; gap: 3rem; }
+    li { grid-template-columns: 10.5rem 1fr 1.25fr 1fr; gap: 2rem; align-items: center; padding-block: 1.1rem; } li h3 { margin: 0; } li svg { margin: 0; } li path { stroke-width: 4.5; } li .luz { stroke-width: 11; }
+    .entrega { margin-top: 1rem; }
+  }
+</style>

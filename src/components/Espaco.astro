@@ -11,7 +11,7 @@ import { site } from '../data/site';
       <p>Esse não é apenas um estúdio novo. É a prova de que alguns recomeços exigem coragem, paciência e muita dedicação. Cada detalhe foi pensado para acolher, cuidar e proporcionar a melhor experiência possível.</p>
     </div>
     <div class="mosaico">
-      <button class="sala acesa" type="button" data-sala aria-pressed="true" aria-label="Luz da sala: apagar ou acender">
+      <button class="sala acesa" type="button" data-surge="foto" data-sala aria-pressed="true" aria-label="Luz da sala: apagar ou acender">
         <svg viewBox="0 0 960 740" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sala de atendimento do Espaço Bem-Estar, com a maca arrumada diante do mural de palmeiras">
           <defs>
             <radialGradient id="noite-sala" gradientUnits="userSpaceOnUse" cx="219" cy="336" r="620"><stop offset="0" stop-color="#1a1408" stop-opacity="0"/><stop offset=".16" stop-color="#1a1408" stop-opacity=".22"/><stop offset=".5" stop-color="#11160f" stop-opacity=".8"/><stop offset="1" stop-color="#0d120c" stop-opacity=".92"/></radialGradient>
@@ -23,19 +23,19 @@ import { site } from '../data/site';
         </svg>
         <span class="toque"><b data-sala-texto>Toque para apagar a luz</b></span>
       </button>
-      <figure class="preparo" data-surge>
+      <figure class="preparo" data-surge="foto">
         <video data-solto src={arquivo('videos/sala-preparada.mp4')} poster={arquivo('videos/sala-preparada.jpg')} muted loop playsinline preload="none" aria-label="Mario prepara a sala: estende a manta, enrola a toalha e pinga o óleo essencial"></video>
         <figcaption>Tudo pronto antes de você chegar</figcaption>
       </figure>
-      <div class="foto" data-surge><img src={arquivo('fotos/sala-diagonal.jpg')} alt="Maca com toalha enrolada, manta xadrez e luminária acesa" width="800" height="975" loading="lazy" /></div>
-      <div class="foto" data-surge><img src={arquivo('fotos/sala-luminaria.jpg')} alt="A mesma sala à meia-luz, só com a luminária" width="800" height="924" loading="lazy" /></div>
+      <div class="foto" data-surge="foto"><img src={arquivo('fotos/sala-diagonal.jpg')} alt="Maca com toalha enrolada, manta xadrez e luminária acesa" width="800" height="975" loading="lazy" /></div>
+      <div class="foto" data-surge="foto"><img src={arquivo('fotos/sala-luminaria.jpg')} alt="A mesma sala à meia-luz, só com a luminária" width="800" height="924" loading="lazy" /></div>
     </div>
     <div class="mario">
-      <div class="retratos">
+      <div class="retratos" data-surge="foto">
         <div class="retrato"><Image src={foto} alt="Mario, massoterapeuta do Espaço Bem-Estar, sorrindo de braços abertos na sala de atendimento" widths={[400, 740]} sizes="(min-width: 900px) 30rem, 90vw" quality={86} /></div>
         <img class="marca" src={arquivo('logo-mario.svg')} alt="Logo Mario Massoterapeuta" width="126" height="126" loading="lazy" />
       </div>
-      <div class="fala">
+      <div class="fala" data-surge>
         <h2>O Mario</h2>
         <p>Durante um tempo, eu precisei desacelerar. Organizar ideias, mudar caminhos e construir, em silêncio, o que hoje tenho orgulho de mostrar.</p>
         <p>Seja muito bem-vindo à minha nova fase. Que ela seja tão especial para você quanto está sendo para mim.</p>

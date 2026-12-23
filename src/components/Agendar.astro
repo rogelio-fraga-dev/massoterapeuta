@@ -14,7 +14,7 @@ import { linkDirect, linkWhatsapp, mensagens } from '../lib/whatsapp';
       <Botao href={linkWhatsapp(mensagens.geral)} icone="whatsapp" tipo="linha">Falar direto</Botao>
       <p class="insta">Prefere o Instagram? Chame <a href={linkDirect(site.instagram.espaco)} target="_blank" rel="noopener">@{site.instagram.espaco}</a> ou <a href={linkDirect(site.instagram.mario)} target="_blank" rel="noopener">@{site.instagram.mario}</a>.</p>
     </div>
-    <div class="conversa" data-conversa>
+    <div class="conversa" data-surge data-conversa>
       <div class="cabeca">
         <Image src={avatar} alt="" width={96} height={96} />
         <div><b>Mario</b><small>Monte sua mensagem em 3 toques</small></div>

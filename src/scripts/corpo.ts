@@ -15,6 +15,17 @@ if (secao) {
     paineis.forEach((p) => (p.hidden = p.dataset.zonaPainel !== id));
     gsap.to(svg, { attr: { viewBox: regioes[id].vista }, duration: parado.matches ? 0 : 0.9, ease: 'power2.inOut', overwrite: true });
   };
+  // Na primeira vez que aparece, a câmera vem do corpo inteiro até a região
+  if (!parado.matches && svg.getBoundingClientRect().top > innerHeight) {
+    const perto = svg.getAttribute('viewBox')!;
+    svg.setAttribute('viewBox', '-60 0 520 520');
+    const chegou = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      chegou.disconnect();
+      gsap.to(svg, { attr: { viewBox: perto }, duration: 2.2, delay: 0.3, ease: 'power2.inOut', overwrite: true });
+    }, { threshold: 0.5 });
+    chegou.observe(svg);
+  }
   botoes.forEach((b) => b.addEventListener('click', () => escolher(b.dataset.zonaBotao!)));
   zonas.forEach((z) => z.addEventListener('click', () => escolher(z.dataset.zona!)));
 }

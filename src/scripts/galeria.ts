@@ -1,4 +1,6 @@
 // Galeria: setas ou arrastar para o lado. O item do centro toca sozinho; clicar abre grande.
+import { parar, tocar as tocarVideo } from '../lib/video';
+
 const raiz = document.querySelector<HTMLElement>('[data-galeria]');
 if (raiz) {
   const faixa = raiz.querySelector<HTMLElement>('[data-galeria-faixa]')!;
@@ -21,8 +23,8 @@ if (raiz) {
     itens.forEach((_, i) => {
       const v = videoDe(i);
       if (!v) return;
-      if (i === atual && naTela && !pausada && !visor.open && !parado.matches) v.play().catch(() => {});
-      else v.pause();
+      if (i === atual && naTela && !pausada && !visor.open && !parado.matches) tocarVideo(v);
+      else parar(v);
     });
   }
   function marcar(i: number) {

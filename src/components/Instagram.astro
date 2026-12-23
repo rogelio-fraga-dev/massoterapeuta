@@ -17,7 +17,7 @@ const perfis = [
     <div class="perfis">
       {perfis.map((p) => (
         <article data-surge>
-          <div class="capas" aria-hidden="true"><Image src={p.capa} alt="" widths={[240, 480]} sizes="12rem" /></div>
+          <div class="capas" aria-hidden="true"><Image src={p.capa} alt="" widths={[360, 720]} sizes="(min-width: 640px) 20rem, 92vw" quality={84} /></div>
           <div class="info">
             <img class="logo" src={arquivo(p.logo)} alt="" width="126" height="126" loading="lazy" />
             <h3>{p.titulo}</h3>
@@ -32,14 +32,14 @@ const perfis = [
 </section>
 <style>
   .perfis { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
-  article { background: var(--papel); border-radius: 1.5rem; overflow: hidden; display: grid; grid-template-columns: 7rem 1fr; }
-  .capas { position: relative; } .capas :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .info { padding: 1.25rem; display: grid; gap: 0.3rem; justify-items: start; align-content: center; line-height: 1.5; }
-  .logo { width: 6rem; height: 6rem; border-radius: 1.1rem; margin-bottom: 0.5rem; }
+  article { background: var(--papel); border-radius: 1.5rem; overflow: hidden; display: grid; }
+  .capas { position: relative; aspect-ratio: 4 / 5; overflow: hidden; } .capas :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .info { position: relative; padding: 0 1.4rem 1.5rem; display: grid; gap: 0.3rem; justify-items: start; align-content: center; line-height: 1.5; }
+  .logo { width: 6.5rem; height: 6.5rem; border-radius: 1.4rem; margin: -3.5rem 0 0.6rem -0.3rem; border: 5px solid var(--papel); }
   .arroba { font-weight: 700; color: var(--salvia); overflow-wrap: anywhere; }
   .acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
   .acoes a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.35rem 1rem; border-radius: 99px; text-decoration: none; font-weight: 700; border: 1.5px solid var(--salvia); transition: background-color 0.3s, color 0.3s; }
   .acoes a:first-child, .acoes a:hover { background: var(--salvia); color: #fff; } .acoes a:first-child:hover { background: var(--folha); }
-  @media (min-width: 640px) { article { grid-template-columns: 11rem 1fr; } .info { padding: 1.5rem 1.75rem; } }
+  @media (min-width: 640px) { article { grid-template-columns: 1fr 1.05fr; min-height: 25rem; } .capas { aspect-ratio: auto; } .info { padding: 1.5rem 1.6rem; } .logo { margin: 0 0 0.6rem; border: 0; } }
   @media (min-width: 900px) { .perfis { grid-template-columns: 1fr 1fr; } }
 </style>
