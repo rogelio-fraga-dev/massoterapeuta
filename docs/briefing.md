@@ -17,7 +17,7 @@
 - Avaliações: só trechos públicos do Google, com as palavras de quem escreveu, primeiro nome e link para a página original.
 - Do portfólio, não usar "eliminação de toxinas", "tratamento para fascite plantar", "modelagem corporal" nem "prevenção de lesões".
 - `midia-original/nao-publicar/` e `midia-original/recebido-*/` ficam fora do git: têm rosto de cliente e áudios do Mario, e o repositório é público. Vídeos com rosto de cliente (`so-com-autorizacao/`) só entram com autorização da pessoa.
-- Música: trilha original gerada para o rascunho, sem direitos de terceiros. Toca de cara quando o navegador deixa; senão, no primeiro toque.
+- Música: trilha original gerada para o site, sem direitos de terceiros. Toca de cara quando o navegador deixa; senão, no primeiro toque.
 
 ## Frases do Mario usadas no site
 

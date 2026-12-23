@@ -33,7 +33,7 @@ const descricao = 'Massagem no Espaço Bem-Estar, em Catalão – GO. Uma pausa 
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <meta name="theme-color" content="#545f4e" />
-    {site.rascunho && <meta name="robots" content="noindex, nofollow" />}
+    {site.foraDoGoogle && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={arquivo('favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
@@ -49,7 +49,6 @@ const descricao = 'Massagem no Espaço Bem-Estar, em Catalão – GO. Uma pausa 
   <body>
     <Defs />
     <a class="oculto pular" href="#servicos">Pular para os serviços</a>
-    {site.rascunho && <p class="faixa">Rascunho para aprovação. O que está “a confirmar” depende do Mario.</p>}
     <Topo />
     <main>
       <Abertura />
@@ -80,6 +79,5 @@ const descricao = 'Massagem no Espaço Bem-Estar, em Catalão – GO. Uma pausa 
   </body>
 </html>
 <style>
-  .faixa { background: var(--folha); color: var(--claro-2); text-align: center; font-size: 0.9rem; line-height: 1.4; padding: 0.3rem 1rem; }
   .pular:focus { position: fixed; z-index: 50; left: 1rem; top: 1rem; width: auto; height: auto; clip-path: none; padding: 0.6rem 1.2rem; background: #fff; color: var(--folha); border-radius: 99px; }
 </style>

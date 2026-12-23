@@ -13,7 +13,7 @@ npm run dev
 
 ## Editar
 
-Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horários, serviços, preços, pacotes, mapa do corpo, galeria, nota do Google, avaliações e dúvidas). O que está com `confirmado: false` aparece como "a confirmar".
+Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horários, serviços, preços, pacotes, mapa do corpo, galeria, nota do Google, avaliações e dúvidas).
 
 **Mudar a galeria**
 
@@ -22,7 +22,7 @@ Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horá
 
 **Link dos valores:** `https://rogelio-fraga-dev.github.io/massoterapeuta/#valores`
 
-**Publicar de verdade:** preencha o que falta, troque `rascunho` para `false` e a `url` para o endereço final. Isso tira os avisos e libera o site para o Google.
+**Publicar de verdade:** preencha o que falta, troque `foraDoGoogle` para `false` e a `url` para o endereço final. Isso libera o site para aparecer no Google.
 
 ## Publicação
 

@@ -2,7 +2,7 @@
 import Silhueta from './Silhueta.astro';
 import Botao from './Botao.astro';
 import { ESPELHO, regioes } from '../lib/corpo';
-import { site, zonas } from '../data/site';
+import { zonas } from '../data/site';
 import { linkWhatsapp, mensagens } from '../lib/whatsapp';
 const inicial = zonas[0];
 ---
@@ -44,7 +44,7 @@ const inicial = zonas[0];
           <Botao href={linkWhatsapp(mensagens.zona(z.mensagem))} icone="whatsapp">Contar isso para o Mario</Botao>
         </article>
       ))}
-      <p class="aviso">A massagem pode aliviar a tensão por um tempo, mas não substitui consulta. Se a dor é forte, não passa ou vem com formigamento, procure um profissional de saúde antes. {site.rascunho && <span class="confirmar">Mario vai revisar os textos</span>}</p>
+      <p class="aviso">A massagem pode aliviar a tensão por um tempo, mas não substitui consulta. Se a dor é forte, não passa ou vem com formigamento, procure um profissional de saúde antes.</p>
     </div>
   </div>
 </section>
@@ -70,7 +70,6 @@ const inicial = zonas[0];
   h3 { font-size: 1.65rem; font-weight: 300; }
   dl { display: grid; gap: 0.1rem; } dt { font-size: 0.9rem; color: var(--chama); } dd { margin: 0 0 0.55rem; line-height: 1.5; }
   .aviso { font-size: 0.9rem; line-height: 1.5; color: var(--claro-2); }
-  .aviso .confirmar { white-space: normal; }
   @media (prefers-reduced-motion: no-preference) {
     .ativa .tensao { animation: aliviar 5s ease-in-out infinite; } .ativa .brasa { animation: esfriar 5s ease-in-out infinite; }
     .ativa .mao { animation: deslizar 1.9s linear infinite; } .ativa .mao:last-child { animation-delay: -0.8s; }

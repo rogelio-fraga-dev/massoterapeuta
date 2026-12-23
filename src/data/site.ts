@@ -1,10 +1,9 @@
 // ÚNICO arquivo a editar para mudar conteúdo.
-// Dúvida com confirmado: false aparece no site como "a confirmar".
 // Fotos e vídeos: coloque o arquivo em public/fotos ou public/videos e use o nome dele aqui.
 
 export const site = {
-  /** true = fora do Google e com os avisos de rascunho. Mude para false só ao publicar de verdade. */
-  rascunho: true,
+  /** true = o site abre pelo link, mas não aparece nas buscas. Mude para false ao publicar de verdade. */
+  foraDoGoogle: true,
   /** Endereço do site, com barra no fim. Hoje é o da demo; troque quando houver domínio próprio. */
   url: 'https://rogelio-fraga-dev.github.io/massoterapeuta/',
 
@@ -20,7 +19,7 @@ export const site = {
   horarios: ['Segunda a sexta, das 8h às 18h', 'Sábado, das 8h às 13h'],
 
   formacao: 'Massoterapeuta, também cursando Fisioterapia',
-  trilha: 'audio/trilha-rascunho.mp3',
+  trilha: 'audio/trilha.mp3',
 };
 
 /** Nota do perfil no Google. Atualize de vez em quando. */
@@ -138,15 +137,15 @@ export const depoimentos = [
   { texto: 'Excelente profissional e profundo conhecedor das técnicas.', nome: 'Marcelo', quando: 'julho de 2026' },
 ];
 
-export const duvidas: { pergunta: string; resposta: string; confirmado: boolean }[] = [
-  { pergunta: 'Quanto custa?', resposta: 'Relaxante, terapêutica e ventosaterapia: R$ 100, com 50 minutos. Thai massagem: R$ 130. Levando 2 ou 4 sessões, cada uma sai mais em conta.', confirmado: true },
-  { pergunta: 'Que roupa eu uso?', resposta: 'Venha com uma roupa confortável. Antes de começar, combinamos o que te deixa à vontade.', confirmado: false },
-  { pergunta: 'Onde fica?', resposta: 'Rua Arseno Marinho Vieira, R. Santa Teresinha, 175, em Catalão. No fim da página tem o mapa e o botão de rota.', confirmado: true },
-  { pergunta: 'É minha primeira massagem. Como funciona?', resposta: 'Você chega e a gente conversa, para eu entender do que você precisa. Depois é só relaxar. Se quiser mais ou menos pressão, é só falar.', confirmado: true },
-  { pergunta: 'Você atende em casa?', resposta: 'Atendo, sim. O valor muda, então me chama no WhatsApp e a gente combina.', confirmado: true },
-  { pergunta: 'Como posso pagar?', resposta: 'Pix, débito ou crédito.', confirmado: true },
-  { pergunta: 'E se eu precisar desmarcar?', resposta: 'Me avisa com pelo menos 24 horas de antecedência, e a gente procura outro horário.', confirmado: true },
-  { pergunta: 'Preciso falar com meu médico antes?', resposta: 'Se você está grávida, fez cirurgia há pouco tempo, teve trombose, está com febre ou lesão, ou trata algum problema de saúde, fale com seu médico e me avise antes de marcar.', confirmado: true },
+export const duvidas: { pergunta: string; resposta: string }[] = [
+  { pergunta: 'Quanto custa?', resposta: 'Relaxante, terapêutica e ventosaterapia: R$ 100, com 50 minutos. Thai massagem: R$ 130. Levando 2 ou 4 sessões, cada uma sai mais em conta.' },
+  { pergunta: 'Que roupa eu uso?', resposta: 'Venha com uma roupa confortável. Antes de começar, combinamos o que te deixa à vontade.' },
+  { pergunta: 'Onde fica?', resposta: 'Rua Arseno Marinho Vieira, R. Santa Teresinha, 175, em Catalão. No fim da página tem o mapa e o botão de rota.' },
+  { pergunta: 'É minha primeira massagem. Como funciona?', resposta: 'Você chega e a gente conversa, para eu entender do que você precisa. Depois é só relaxar. Se quiser mais ou menos pressão, é só falar.' },
+  { pergunta: 'Você atende em casa?', resposta: 'Atendo, sim. O valor muda, então me chama no WhatsApp e a gente combina.' },
+  { pergunta: 'Como posso pagar?', resposta: 'Pix, débito ou crédito.' },
+  { pergunta: 'E se eu precisar desmarcar?', resposta: 'Me avisa com pelo menos 24 horas de antecedência, e a gente procura outro horário.' },
+  { pergunta: 'Preciso falar com meu médico antes?', resposta: 'Se você está grávida, fez cirurgia há pouco tempo, teve trombose, está com febre ou lesão, ou trata algum problema de saúde, fale com seu médico e me avise antes de marcar.' },
 ];
 
 export const cuidados = [

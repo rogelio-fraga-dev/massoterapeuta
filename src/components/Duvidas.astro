@@ -1,6 +1,5 @@
 ---
-import { cuidados, duvidas, site } from '../data/site';
-const visiveis = duvidas.filter((d) => site.rascunho || d.confirmado);
+import { cuidados, duvidas } from '../data/site';
 ---
 <section class="secao duvidas" id="duvidas">
   <div class="caixa grade">
@@ -17,10 +16,10 @@ const visiveis = duvidas.filter((d) => site.rascunho || d.confirmado);
       </div>
     </div>
     <div>
-      {visiveis.map((d, i) => (
+      {duvidas.map((d, i) => (
         <details open={i === 0} name="duvida">
           <summary>{d.pergunta}</summary>
-          <p>{d.resposta} {!d.confirmado && <span class="confirmar">a confirmar</span>}</p>
+          <p>{d.resposta}</p>
         </details>
       ))}
     </div>
