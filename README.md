@@ -24,7 +24,7 @@ Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horá
 
 ## Publicação
 
-- **Prévia:** cada push na `main` confere e monta o site por `.github/workflows/previa.yml`. A publicação no GitHub Pages está desligada: exige repositório público ou plano pago (instruções no próprio arquivo).
+- **Prévia:** cada push na `main` confere, monta e publica o site em https://rogelio-fraga-dev.github.io/massoterapeuta/ por `.github/workflows/previa.yml`.
 - **Site final:** Vercel. O plano gratuito deles é só para uso não comercial.
 
 ## Pastas

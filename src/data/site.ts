@@ -88,17 +88,19 @@ export interface Midia {
   titulo: string;
   /** null = mostra o cartão de EXEMPLO. Vídeo: nome sem .mp4 (precisa do .jpg de capa junto). Foto: nome com extensão. */
   arquivo: string | null;
+  /** true = ao clicar, abre a versão sem corte: <arquivo>-inteiro.mp4 */
+  inteiro?: boolean;
 }
 
 /** A galeria abre no item de número `galeriaInicio` (0 = primeiro). */
-export const galeriaInicio = 2;
+export const galeriaInicio = 3;
 export const galeria: Midia[] = [
   { tipo: 'foto', titulo: 'Mãos em detalhe, com óleo', arquivo: null },
   { tipo: 'video', titulo: 'Mario se apresentando, 20 segundos', arquivo: null },
-  { tipo: 'video', titulo: 'Soltar o corpo, silenciar a mente', arquivo: 'presente-descanso' },
+  { tipo: 'video', titulo: 'Soltar o corpo, silenciar a mente', arquivo: 'presente-descanso', inteiro: true },
   { tipo: 'video', titulo: 'O verdadeiro luxo é o toque humano', arquivo: 'toque-humano' },
-  { tipo: 'video', titulo: 'As outras 167 horas da semana', arquivo: 'ventosas-50-min' },
-  { tipo: 'video', titulo: 'Eles vão embora mais leves', arquivo: 'mais-leves' },
+  { tipo: 'video', titulo: 'As outras 167 horas da semana', arquivo: 'ventosas-50-min', inteiro: true },
+  { tipo: 'video', titulo: 'Eles vão embora mais leves', arquivo: 'mais-leves', inteiro: true },
   { tipo: 'foto', titulo: 'Mario atendendo, luz da luminária', arquivo: null },
   { tipo: 'video', titulo: 'Um passeio pelo estúdio novo', arquivo: null },
   { tipo: 'foto', titulo: 'Ventosas nas costas, de cima', arquivo: null },

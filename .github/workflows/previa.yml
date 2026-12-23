@@ -30,8 +30,7 @@ jobs:
         with:
           path: dist
 
-  # Desligado até o GitHub Pages estar ativo no repositório (exige repositório público ou plano pago).
-  # Para ligar: Settings > Pages > Source: GitHub Actions, e crie a variável PUBLICAR_PREVIA = sim.
+  # Para desligar a prévia, apague a variável PUBLICAR_PREVIA em Settings > Secrets and variables > Actions.
   publicar:
     needs: montar
     if: vars.PUBLICAR_PREVIA == 'sim'

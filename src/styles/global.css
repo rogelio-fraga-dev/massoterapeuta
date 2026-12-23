@@ -32,6 +32,7 @@ p { text-wrap: pretty; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 6px; }
+html:has(dialog[open]) { overflow: hidden; }
 .caixa { width: min(100%, 78rem); margin-inline: auto; padding-inline: var(--margem); }
 .secao { padding-block: var(--secao); position: relative; }
 .escura { background: var(--folha); color: var(--claro); }
