@@ -14,7 +14,7 @@ import { linkPerfil, linkWhatsapp, mensagens } from '../lib/whatsapp';
       <li><a href={linkPerfil(site.instagram.espaco)} target="_blank" rel="noopener">@{site.instagram.espaco}</a></li>
       <li><a href={linkPerfil(site.instagram.mario)} target="_blank" rel="noopener">@{site.instagram.mario}</a></li>
     </ul>
-    <p class="direitos">© {new Date().getFullYear()} {site.nome}. Todos os direitos reservados.</p>
+    <p class="direitos"><span>© {new Date().getFullYear()} {site.nome}. Todos os direitos reservados.</span><span>Site feito por <a href="https://rogeliofragadev.com.br" target="_blank" rel="noopener">Rogélio Fraga Dev</a></span></p>
   </div>
 </footer>
 <a class="fixo" data-fixo href={linkWhatsapp(mensagens.geral)} target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><Icone nome="whatsapp" /></a>
@@ -25,7 +25,7 @@ import { linkPerfil, linkWhatsapp, mensagens } from '../lib/whatsapp';
   .caixa :global(.simbolo) { width: 3rem; flex: none; }
   ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   li a { display: inline-block; padding-block: 0.4rem; text-decoration: none; } li a:hover { text-decoration: underline; }
-  p { color: var(--claro-2); } .direitos { flex-basis: 100%; margin-top: 0.3rem; padding-top: 0.8rem; border-top: 1px solid rgb(255 255 255 / 0.16); font-size: 0.9rem; }
+  p { color: var(--claro-2); } .direitos a { display: inline-block; padding-block: 0.3rem; color: var(--claro); font-weight: 600; text-underline-offset: 0.2em; } .direitos { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; margin-top: 0.3rem; padding-top: 0.8rem; border-top: 1px solid rgb(255 255 255 / 0.16); font-size: 0.9rem; }
   .fixo { position: fixed; z-index: 25; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.7rem; height: 3.7rem; border-radius: 50%; background: var(--ambar); color: #231a0d; box-shadow: 0 10px 26px -8px rgb(20 26 18 / 0.75); transition: transform 0.6s var(--calmo), visibility 0.6s; }
   .fixo :global(svg) { width: 1.9rem; height: 1.9rem; }
   .fixo:global(.recolhido) { transform: translateY(160%); visibility: hidden; }

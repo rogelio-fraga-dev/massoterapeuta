@@ -37,6 +37,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .secao { padding-block: var(--secao); position: relative; }
 .escura { background: var(--folha); color: var(--claro); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Botões que trocam de painel (ver lib/escolha.ts) */
+.escolha { display: grid; grid-template-columns: repeat(var(--opcoes), 1fr); gap: 0.3rem; padding: 0.3rem; border-radius: 1.8rem; background: var(--papel); }
+.escolha button { min-height: 2.9rem; padding: 0.3rem 0.5rem; border: 0; border-radius: 99px; background: none; font-weight: 600; font-size: clamp(0.9rem, 4vw, 1.02rem); line-height: 1.2; white-space: nowrap; transition: background-color 0.4s, color 0.4s; }
+.escolha button[aria-pressed='true'] { background: var(--salvia); color: #fff; }
+.paineis { display: grid; }
+.painel { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 10px; transition: opacity 0.18s, visibility 0.18s; }
+.painel.ativo { visibility: visible; opacity: 1; translate: none; transition: opacity 0.5s 0.16s, translate 0.6s 0.16s var(--calmo), visibility 0s 0.16s; }
 /* Fora da tela, a animação da seção pausa (ver motion.ts): poupa bateria e deixa a rolagem leve */
 .fora *, .fora *::before, .fora *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {

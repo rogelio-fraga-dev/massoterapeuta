@@ -24,7 +24,7 @@ Vídeos: em 23/12/2026 ficou confirmado que todos os das pastas de vídeos estã
 
 - Textos do mapa do corpo ("Onde está pesando?") e do cartão da Thai
 - Como citar a fisioterapia
-- "Por que fazer massagem?": como a pessoa chega e o que leva de cada uma (`motivos` e `entrega`)
+- "Por que fazer massagem?": como a pessoa chega e o que leva de cada uma (`motivos`)
 - "Uma vez por semana ou duas por mês?": para quem ele indica cada ritmo (`ritmos`)
 
 ## Avaliações do Google

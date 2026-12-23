@@ -77,26 +77,19 @@ export const servicos: Servico[] = [
   },
 ];
 
-/** Seção "Por que fazer massagem?": como a pessoa chega e o que leva de cada uma. Fale de sensação, nunca de cura. */
+/** Seção "Por que fazer massagem?": como a pessoa chega e o que leva. Bem curto. Fale de sensação, nunca de cura. */
 export const motivos = [
-  { nome: 'Relaxante', chega: 'Cabeça cheia, corpo no automático e o dia que não acaba nunca.', leva: 'Uma pausa de verdade. Respiração mais funda e corpo leve.' },
-  { nome: 'Terapêutica', chega: 'Pescoço duro, ombros lá em cima e lombar reclamando.', leva: 'Cuidado no lugar certo, na sua pressão, e mais folga para se mexer.' },
-  { nome: 'Ventosaterapia', chega: 'Costas travadas de tanto sentar, dirigir ou carregar peso.', leva: 'Costas mais soltas, com um toque diferente do das mãos.' },
-  { nome: 'Thai', chega: 'Corpo encurtado, com vontade de se espreguiçar inteiro.', leva: 'Alongamento guiado do começo ao fim, sem você fazer força.' },
+  { nome: 'Relaxante', chega: 'Cabeça cheia, que não desliga.', leva: 'Respiração funda e corpo leve.' },
+  { nome: 'Terapêutica', chega: 'Pescoço duro e lombar reclamando.', leva: 'Mais folga para se mexer.' },
+  { nome: 'Ventosaterapia', chega: 'Costas travadas de tanto sentar.', leva: 'Costas mais soltas.' },
+  { nome: 'Thai', chega: 'Corpo encurtado, pedindo para esticar.', leva: 'Corpo alongado, sem fazer força.' },
 ];
 
-/** O que vale para qualquer sessão. */
-export const entrega = [
-  { titulo: 'Eu te escuto antes', texto: 'Você conta o que está sentindo e eu monto a sessão em cima disso.' },
-  { titulo: '50 minutos só seus', texto: 'Sem celular, sem pressa e sem ninguém te chamando.' },
-  { titulo: 'A sala te esperando', texto: 'Maca arrumada, luz baixa e óleo essencial antes de você chegar.' },
-];
-
-/** Seção do ritmo: `dias` são os dias do mês (0 a 28) com sessão. O preço vem de `pacotes`. */
+/** Seção do ritmo: `dias` são os dias do mês (0 a 28) com sessão; `pedido` completa a mensagem do WhatsApp. */
 export const ritmos = [
-  { botao: 'Uma vez', dias: [2], sessoes: 1, titulo: 'Alivia, e a rotina volta', texto: 'O corpo solta na sessão. Depois, a cadeira, o volante e o celular vão apertando de novo.' },
-  { botao: '2 por mês', dias: [2, 16], sessoes: 2, titulo: 'Um respiro a cada 15 dias', texto: 'Você solta antes de juntar demais. Bom para quem quer se manter bem.' },
-  { botao: '1 por semana', dias: [2, 9, 16, 23], sessoes: 4, titulo: 'Menos tempo para acumular', texto: 'Uma sessão continua a outra. Bom para fases de muito trabalho, treino ou estresse.' },
+  { botao: 'Uma vez', dias: [2], pedido: 'marcar uma sessão', titulo: 'Alivia, e a rotina volta', texto: 'O corpo solta na sessão. Depois, a cadeira, o volante e o celular vão apertando de novo.' },
+  { botao: '2 por mês', dias: [2, 16], pedido: 'fazer 2 sessões por mês', titulo: 'Um respiro a cada 15 dias', texto: 'Você solta antes de juntar demais. Bom para quem quer se manter bem.' },
+  { botao: '1 por semana', dias: [2, 9, 16, 23], pedido: 'fazer 1 sessão por semana', titulo: 'Menos tempo para acumular', texto: 'Uma sessão continua a outra. Bom para fases de muito trabalho, treino ou estresse.' },
 ];
 
 /** Valem para relaxante, terapêutica e ventosaterapia. */

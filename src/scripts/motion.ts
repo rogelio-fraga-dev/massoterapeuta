@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 const qa = <T extends Element = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
 
 const naTela = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('fora', !e.isIntersecting)), { rootMargin: '80px' });
-qa<Element>('main > section, [data-figura], [data-viu]').forEach((s) => naTela.observe(s));
+qa<Element>('main > section, [data-figura]').forEach((s) => naTela.observe(s));
 
 /** Chama `fazer` uma vez, com os elementos que acabaram de entrar de verdade na tela (não só encostar na borda). */
 function aoVer(alvos: Element[], fazer: (vistos: Element[]) => void, borda = 14) {
@@ -47,10 +47,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     opacity: 1, stagger: 0.055, duration: 0.6, ease: 'power1.out',
     scrollTrigger: celular ? { trigger: '[data-frase]', start: 'top 82%', end: 'bottom 52%', scrub: 0.4 } : { trigger: '[data-manifesto]', start: 'top 62%', once: true },
   });
-
-  // Linhas de "Por que fazer": a classe .movimento esconde, .viu desenha (ver Porque.astro)
-  document.documentElement.classList.add('movimento');
-  aoVer(qa('[data-viu]'), (els) => els.forEach((el) => el.classList.add('viu')), 22);
 
   // Títulos: as palavras sobem uma a uma. No fim o texto volta a ser um só, para leitores de tela
   const titulos = qa('main h2').filter(abaixo);

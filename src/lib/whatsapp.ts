@@ -9,6 +9,7 @@ export const mensagens = {
     `Oi Mario, tudo bem? Vi no site a ${nome.toLowerCase()} e gostaria de agendar. Como funciona?`,
   pacote: (sessoes: number) =>
     `Oi Mario, tudo bem? Vi os valores no site e quero ${sessoes === 1 ? 'marcar 1 sessão' : `o pacote de ${sessoes} sessões`}. Como funciona?`,
+  ritmo: (pedido: string) => `Oi Mario, tudo bem? Vi no site e quero ${pedido}. Como funciona?`,
   zona: (queixa: string) => `Oi Mario, tudo bem? Vi no site o mapa do corpo e estou com ${queixa}. Qual sessão você me indica?`,
   presente: 'Oi Mario, tudo bem? Vi no site o vale-presente e quero presentear alguém. Como funciona?',
 };
