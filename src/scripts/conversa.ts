@@ -14,7 +14,7 @@ const passos: { fala: (p: Pedido) => string; opcoes: Opcao[] }[] = [
   },
   {
     fala: (p) => (p.servico ? 'Combinado. Qual horário é melhor?' : 'Sem problema, eu te ajudo. Qual horário é melhor?'),
-    opcoes: [['De manhã', (p) => (p.periodo = 'de manhã')], ['À tarde', (p) => (p.periodo = 'à tarde')], ['À noite', (p) => (p.periodo = 'à noite')], ['Tanto faz', (p) => (p.periodo = null)]],
+    opcoes: [['De manhã', (p) => (p.periodo = 'de manhã')], ['À tarde', (p) => (p.periodo = 'à tarde')], ['Sábado de manhã', (p) => (p.periodo = 'sábado de manhã')], ['Tanto faz', (p) => (p.periodo = null)]],
   },
 ];
 

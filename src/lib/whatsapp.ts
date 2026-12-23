@@ -7,7 +7,8 @@ export const mensagens = {
   geral: 'Oi Mario, tudo bem? Vi no site e gostaria de agendar uma sessão. Como funciona?',
   servico: (nome: string) =>
     `Oi Mario, tudo bem? Vi no site a ${nome.toLowerCase()} e gostaria de agendar. Como funciona?`,
-  indeciso: 'Oi Mario, tudo bem? Vi no site os serviços e não sei qual escolher. Posso te contar como estou?',
+  pacote: (sessoes: number) =>
+    `Oi Mario, tudo bem? Vi os valores no site e quero ${sessoes === 1 ? 'marcar 1 sessão' : `o pacote de ${sessoes} sessões`}. Como funciona?`,
   zona: (queixa: string) => `Oi Mario, tudo bem? Vi no site o mapa do corpo e estou com ${queixa}. Qual sessão você me indica?`,
   presente: 'Oi Mario, tudo bem? Vi no site o vale-presente e quero presentear alguém. Como funciona?',
 };

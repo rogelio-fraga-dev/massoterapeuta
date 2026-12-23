@@ -13,14 +13,16 @@ npm run dev
 
 ## Editar
 
-Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horários, serviços, preços, mapa do corpo, galeria, depoimentos e dúvidas). O que está `null` ou `confirmado: false` aparece como "a confirmar".
+Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horários, serviços, preços, pacotes, mapa do corpo, galeria, nota do Google, avaliações e dúvidas). O que está com `confirmado: false` aparece como "a confirmar".
 
-**Trocar um EXEMPLO por foto ou vídeo real**
+**Mudar a galeria**
 
-- Foto: coloque em `public/fotos/` e ponha o nome no campo `arquivo`, ex.: `'fachada.jpg'`.
-- Vídeo: coloque o `.mp4` e a capa `.jpg` com o mesmo nome em `public/videos/` (formato 4:5, sem som) e ponha o nome sem extensão, ex.: `'passeio'`.
+- Vídeo: coloque em `public/videos/` três arquivos com o mesmo nome: `nome.mp4` (4:5, sem som), `nome.jpg` (capa) e `nome-inteiro.mp4` (abre no clique). Depois, ponha `'nome'` em `galeria`.
+- Foto: coloque em `public/fotos/` e ponha o nome com a extensão.
 
-**Publicar de verdade:** preencha o que falta, troque `rascunho` para `false` e informe a `url`. Isso tira os avisos e libera o site para o Google.
+**Link dos valores:** `https://rogelio-fraga-dev.github.io/massoterapeuta/#valores`
+
+**Publicar de verdade:** preencha o que falta, troque `rascunho` para `false` e a `url` para o endereço final. Isso tira os avisos e libera o site para o Google.
 
 ## Publicação
 
@@ -30,4 +32,4 @@ Quase tudo muda em um arquivo só: `src/data/site.ts` (contato, endereço, horá
 ## Pastas
 
 - `docs/`: briefing e perguntas para o Mario
-- `midia-original/`: arquivos recebidos, sem edição. `nao-publicar/` fica fora do git.
+- `midia-original/`: arquivos recebidos, sem edição. `nao-publicar/` e `recebido-*/` ficam fora do git, porque o repositório é público.

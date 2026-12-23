@@ -1,28 +1,33 @@
 ---
-// Logo do Mario, traçada sobre a captura em midia-original/logo-captura.png. Não redesenhar.
+// Logo do Mario, contornada sobre o arquivo original de 1254 px (ver docs/briefing.md). Não redesenhar.
 import logo from '../assets/logo.json';
 interface Props { completa?: boolean; animada?: boolean; class?: string }
 const { completa = false, animada = false, class: classe } = Astro.props;
 ---
-<svg class:list={['logo', { animada }, classe]} viewBox={completa ? '14 11 79.4 81' : '14 11 79.4 56'} role="img" aria-label="Espaço Bem-Estar">
-  <g class="tracos" fill="none" stroke="#fdfdfb" stroke-width={logo.largura} stroke-linecap="round" stroke-linejoin="round">
-    {logo.tracos.map((d) => <path d={d} pathLength="1" />)}
-  </g>
-  <path class="chama" fill="#b1bc9c" d={logo.chama} />
-  {completa && <path fill="#e1e5dd" d={logo.espaco} />}
-  {completa && <path fill="#b1bc9c" d={logo.bemEstar} />}
+<svg class:list={['logo', { animada }, classe]} viewBox={completa ? '8.5 11 90.5 88' : '14 11 79.4 56'} role="img" aria-label="Espaço Bem-Estar">
+  {animada && <g class="tracos" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{logo.tracos.map((d) => <path d={d} pathLength="1" />)}</g>}
+  <path class="lotus" fill="#fff" fill-rule="evenodd" d={logo.lotus} />
+  <path class="chama" fill="#b5c1a1" d={logo.chama} />
+  {completa && <path fill="#fff" fill-rule="evenodd" d={logo.espaco} />}
+  {completa && <path fill="#b5c1a1" fill-rule="evenodd" d={logo.bemEstar} />}
 </svg>
 <style>
+  .tracos { opacity: 0; }
+  /* A linha se desenha e, no fim, dá lugar ao contorno exato da logo */
   @media (prefers-reduced-motion: no-preference) {
+    .animada .tracos { opacity: 1; animation: sumir 0.5s 4.1s both; }
+    .animada .lotus { animation: surgir 0.4s 3.9s both; }
     .animada .tracos path { stroke-dasharray: 1; animation: desenhar 2.6s var(--calmo) both; }
     .animada .tracos path:nth-child(2), .animada .tracos path:nth-child(3) { animation-delay: 0.35s; }
     .animada .tracos path:nth-child(4) { animation-delay: 0.7s; animation-duration: 3.4s; }
     .animada .chama { transform-box: fill-box; transform-origin: 50% 80%; animation: acender 1.8s 2.2s var(--calmo) both; }
   }
   @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sumir { to { opacity: 0; } }
+  @keyframes surgir { from { opacity: 0; } }
   @keyframes acender {
     from { opacity: 0; transform: scale(0.3); fill: #f6c48b; }
     50% { opacity: 1; transform: scale(1.12); fill: #f6c48b; }
-    to { opacity: 1; transform: none; fill: #b1bc9c; }
+    to { opacity: 1; transform: none; fill: #b5c1a1; }
   }
 </style>

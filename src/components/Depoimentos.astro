@@ -1,17 +1,20 @@
 ---
-import { depoimentos, site } from '../data/site';
-const exemplos = depoimentos.length === 0 && site.rascunho;
-const itens = exemplos ? [1, 2, 3].map((n) => ({ texto: `Aqui entra o depoimento ${n}, com as palavras do cliente e com autorização dele.`, nome: 'Primeiro nome' })) : depoimentos;
+import Estrelas from './Estrelas.astro';
+import { depoimentos, google } from '../data/site';
 ---
-{itens.length > 0 && (
-  <section class="secao">
-    <div class="caixa">
-      <h2>Quem já passou por aqui</h2>
+{depoimentos.length > 0 && (
+  <section class="secao" id="avaliacoes">
+    <div class="caixa grade">
+      <div class="nota">
+        <h2>Quem já passou por aqui</h2>
+        <p class="placar"><b>{google.nota}</b><span><Estrelas />{google.avaliacoes} avaliações no Google</span></p>
+        <a href={google.link} target="_blank" rel="noopener">Ver todas no Google</a>
+      </div>
       <ul>
-        {itens.map((d) => (
-          <li class:list={{ exemplo: exemplos }} data-surge>
-            <div class="balao">{exemplos && <span class="confirmar">EXEMPLO</span>}<p>{d.texto}</p></div>
-            <div class="quem"><span aria-hidden="true">{d.nome[0]}</span>{d.nome}</div>
+        {depoimentos.map((d) => (
+          <li data-surge>
+            <blockquote>{d.texto}</blockquote>
+            <p class="quem"><span aria-hidden="true">{d.nome[0]}</span><b>{d.nome}</b><small>{d.quando}</small></p>
           </li>
         ))}
       </ul>
@@ -19,10 +22,13 @@ const itens = exemplos ? [1, 2, 3].map((n) => ({ texto: `Aqui entra o depoimento
   </section>
 )}
 <style>
-  ul { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 1.5rem; }
-  .balao { background: var(--papel); border-radius: 1.4rem 1.4rem 1.4rem 0.3rem; padding: 1.4rem 1.5rem; display: grid; gap: 0.7rem; justify-items: start; }
-  .exemplo .balao { background: none; border: 1.5px dashed color-mix(in srgb, var(--salvia) 60%, transparent); color: var(--texto-2); }
-  .quem { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.8rem; font-weight: 700; }
-  .quem span { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--chama); color: var(--folha); }
-  @media (min-width: 800px) { ul { grid-template-columns: repeat(3, 1fr); } li:nth-child(2) { margin-top: 2rem; } }
+  .grade { display: grid; gap: 2rem; }
+  .nota { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
+  .placar { display: flex; align-items: center; gap: 1rem; } .placar > b { font-family: var(--titulo); font-weight: 300; font-size: 4.2rem; line-height: 1; } .placar span { display: grid; gap: 0.35rem; line-height: 1.3; color: var(--texto-2); }
+  .nota a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.4rem; border-radius: 99px; border: 1.5px solid var(--salvia); font-weight: 700; text-decoration: none; transition: background-color 0.3s, color 0.3s; } .nota a:hover { background: var(--salvia); color: #fff; }
+  ul { list-style: none; padding: 0; display: grid; gap: 1.4rem; }
+  blockquote { background: var(--papel); border-radius: 1.4rem 1.4rem 1.4rem 0.3rem; padding: 1.3rem 1.5rem; }
+  .quem { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; line-height: 1.3; } .quem span { width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; background: var(--chama); color: var(--folha); font-weight: 700; } small { font-size: 0.92rem; color: var(--texto-2); }
+  @media (min-width: 640px) { ul { grid-template-columns: 1fr 1fr; align-items: start; } }
+  @media (min-width: 1000px) { .grade { grid-template-columns: 1fr 1.9fr; gap: 3.5rem; } .nota { position: sticky; top: 6rem; } }
 </style>

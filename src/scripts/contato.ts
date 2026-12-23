@@ -17,7 +17,7 @@ rolou();
 
 document.querySelector('[data-cartao]')?.addEventListener('click', (e) => (e.currentTarget as HTMLElement).classList.toggle('virado'));
 
-// Luminária do estúdio
+// Luz da sala: apagada, só a luminária fica acesa
 const sala = document.querySelector<HTMLButtonElement>('[data-sala]');
 sala?.addEventListener('click', () => {
   const acesa = sala.classList.toggle('acesa');

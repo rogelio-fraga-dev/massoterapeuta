@@ -1,0 +1,62 @@
+---
+// Tem link próprio (…/#valores) para o Mario mandar a quem pergunta o preço.
+import Botao from './Botao.astro';
+import { combinados, outrasSessoes, pacotes } from '../data/site';
+import { linkWhatsapp, mensagens } from '../lib/whatsapp';
+// Pilha de pedras de massagem: uma pedra por sessão
+const pedras = [[60, 98, 44, 12], [57, 76, 36, 11], [62, 56, 28, 10], [59, 38, 20, 9]];
+---
+<section class="secao valores" id="valores">
+  <div class="caixa">
+    <header>
+      <h2>Quanto custa</h2>
+      <p>Relaxante, terapêutica e ventosaterapia têm o mesmo valor. Cada sessão dura 50 minutos.</p>
+    </header>
+    <div class="grade">
+      <ul class="pacotes">
+        {pacotes.map((p) => (
+          <li data-surge>
+            <svg viewBox="0 0 120 116" aria-hidden="true">
+              <ellipse class="chao" cx="60" cy="110" rx="48" ry="4" />
+              {pedras.slice(0, p.sessoes).map(([x, y, rx, ry], i) => <g class="pedra" style={`--i:${i}`}><ellipse cx={x} cy={y} rx={rx} ry={ry} /><path d={`M${x - rx * 0.6} ${y - ry * 0.35}q${rx * 0.5} ${-ry * 0.5} ${rx * 1.05} ${-ry * 0.12}`} /></g>)}
+            </svg>
+            <h3>{p.sessoes} {p.sessoes === 1 ? 'sessão' : 'sessões'}</h3>
+            <p class="total">R$ {p.total}</p>
+            <p class="cada">{p.sessoes === 1 ? 'avulsa' : `R$ ${p.cada} cada`}</p>
+            <Botao class="quero" tipo={p.sessoes === 1 ? 'linha' : 'cheio'} href={linkWhatsapp(mensagens.pacote(p.sessoes))} aria-label={`Quero ${p.sessoes} ${p.sessoes === 1 ? 'sessão' : 'sessões'}, chamar no WhatsApp`}>Quero</Botao>
+          </li>
+        ))}
+      </ul>
+      <div class="outras">
+        <h3>Thai e liberação</h3>
+        <dl>{outrasSessoes.map((o) => <div><dt>{o.nome}<small>{o.detalhe}</small></dt><dd>R$ {o.preco}</dd></div>)}</dl>
+      </div>
+    </div>
+    <dl class="combinados">{combinados.map((c) => <div><dt>{c.titulo}</dt><dd>{c.texto}</dd></div>)}</dl>
+  </div>
+</section>
+<style>
+  .valores { background: var(--nevoa-2); }
+  h3 { white-space: nowrap; }
+  header { display: grid; gap: 0.7rem; } header p { max-width: 36rem; color: var(--texto-2); }
+  .grade { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .pacotes { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  li { background: var(--papel); border-radius: 1.4rem; padding: 1rem 1.2rem; display: grid; grid-template: 'pedras nome total' 'pedras cada quero' / 4.6rem 1fr auto; column-gap: 1rem; align-items: center; }
+  li svg { grid-area: pedras; width: 100%; }
+  li h3 { grid-area: nome; } .total { grid-area: total; font-family: var(--titulo); font-size: 1.7rem; line-height: 1.2; justify-self: end; white-space: nowrap; } .cada { grid-area: cada; color: var(--texto-2); line-height: 1.4; }
+  li :global(.quero) { grid-area: quero; min-height: 2.75rem; padding: 0.4rem 1.3rem; justify-self: end; }
+  .pedra ellipse { fill: #59654f; } .pedra:nth-of-type(2n) ellipse { fill: #75826a; } .pedra path { fill: none; stroke: #fff; stroke-opacity: 0.4; stroke-width: 2; stroke-linecap: round; } .chao { fill: var(--folha); opacity: 0.14; }
+  .outras { background: var(--folha); color: var(--claro); border-radius: 1.4rem; padding: 1.4rem 1.5rem; display: grid; gap: 0.6rem; align-content: center; }
+  .outras dl { display: grid; } .outras dl div { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding-block: 0.8rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  .outras dt { line-height: 1.35; font-weight: 600; } small { display: block; font-size: 0.92rem; font-weight: 400; color: var(--claro-2); } .outras dd { margin: 0; font-family: var(--titulo); font-size: 1.35rem; white-space: nowrap; }
+  .combinados { display: grid; gap: 1rem 2rem; margin-top: 1.5rem; } .combinados dt { font-weight: 700; line-height: 1.35; } .combinados dd { margin: 0.15rem 0 0; color: var(--texto-2); line-height: 1.5; }
+  @media (prefers-reduced-motion: no-preference) { .pedra { transform-box: fill-box; transform-origin: 50% 100%; animation: equilibrar 5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.1s); } }
+  @keyframes equilibrar { from { transform: translateX(calc(var(--i) * -0.9px)); } to { transform: translateX(calc(var(--i) * 0.9px)); } }
+  @media (max-width: 379px) { li { grid-template-columns: 3.4rem 1fr auto; column-gap: 0.75rem; padding-inline: 1rem; } .total { font-size: 1.5rem; } li h3 { font-size: 1.25rem; } }
+  @media (min-width: 640px) {
+    .pacotes { grid-template-columns: repeat(3, 1fr); } .combinados { grid-template-columns: 1fr 1fr; }
+    li { grid-template: 'pedras' 'nome' 'total' 'cada' 'quero' / 1fr; justify-items: center; text-align: center; row-gap: 0.2rem; padding: 1.3rem 1rem 1.4rem; }
+    li svg { width: 7rem; margin-bottom: 0.4rem; } .total { justify-self: center; font-size: 2.1rem; } li :global(.quero) { justify-self: stretch; margin-top: 0.8rem; }
+  }
+  @media (min-width: 1000px) { header { grid-template-columns: auto 1fr; align-items: end; gap: 3rem; } .grade { grid-template-columns: 1.65fr 1fr; } .combinados { grid-template-columns: repeat(4, 1fr); } }
+</style>

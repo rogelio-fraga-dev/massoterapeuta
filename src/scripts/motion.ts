@@ -12,6 +12,10 @@ qa('[data-semana]').forEach((el) =>
   new IntersectionObserver(([e]) => el.classList.toggle('visivel', e.isIntersecting)).observe(el),
 );
 
+// Vídeos soltos na página tocam só enquanto aparecem
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  qa<HTMLVideoElement>('[data-solto]').forEach((v) => new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.3 }).observe(v));
+
 const mm = gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)', () => {
   // Abertura: folhas em camadas

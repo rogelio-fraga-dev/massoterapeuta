@@ -6,3 +6,5 @@ dist/
 .DS_Store
 # Videos em que o cliente e reconhecivel: nao publicar sem autorizacao
 midia-original/nao-publicar/
+# Material bruto do Mario: tem rosto de cliente e audio dele. O repositorio e publico, entao fica so no computador
+midia-original/recebido-*/

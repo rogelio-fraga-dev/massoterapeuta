@@ -10,12 +10,13 @@
 ## Decisões
 
 - O Espaço e o Mario têm o mesmo peso.
-- A logo é a dele, traçada sobre `midia-original/logo-captura.png`. Não redesenhar. Se vier o arquivo original, ele substitui.
-- Preço como "a partir de".
+- A logo é a dele, contornada sobre os arquivos de 1254 px que ele mandou em 23/12/2026 (versões Espaço e Mario). Não redesenhar.
+- Preço exato, porque valor é o que mais perguntam. A seção tem link próprio (`#valores`) para o Mario mandar no lugar do PDF do portfólio.
 - Fisioterapia: "também cursando Fisioterapia". A bio dele diz "Fisioterapia 5/10". Não usar "fisioterapeuta" nem "especialista".
 - Sem promessa de cura. O mapa do corpo fala em aliviar tensão por um tempo e orienta procurar um profissional de saúde quando a dor é forte. Base: [NCCIH](https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know), que cita alívio de curto prazo para pescoço, ombros e lombar.
-- Depoimentos só reais e com autorização.
-- `midia-original/nao-publicar/`: vídeo em que o rosto do cliente aparece. Não usar sem autorização dele.
+- Avaliações: só trechos públicos do Google, com as palavras de quem escreveu, primeiro nome e link para a página original.
+- Do portfólio, não usar "eliminação de toxinas", "tratamento para fascite plantar", "modelagem corporal" nem "prevenção de lesões".
+- `midia-original/nao-publicar/` e `midia-original/recebido-*/` ficam fora do git: têm rosto de cliente e áudios do Mario, e o repositório é público. Vídeos com rosto de cliente (`so-com-autorizacao/`) só entram com autorização da pessoa.
 - Música: trilha original gerada para o rascunho, sem direitos de terceiros. Toca de cara quando o navegador deixa; senão, no primeiro toque.
 
 ## Frases do Mario usadas no site

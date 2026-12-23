@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import foto from '../assets/mario-centralizado.jpg';
+import foto from '../assets/mario-abertura.jpg';
 import logo from '../assets/logo.json';
 import Botao from './Botao.astro';
+import Estrelas from './Estrelas.astro';
 import { folhaDePalmeira } from '../lib/folha';
 import { linkWhatsapp, mensagens } from '../lib/whatsapp';
-import { site } from '../data/site';
+import { google, site } from '../data/site';
 const folha = folhaDePalmeira();
 const folhas = [
   { c: 'f1', p: 0.35 }, { c: 'f2', p: 0.7 }, { c: 'f3', p: 1.15 }, { c: 'f4', p: 0.9 },
@@ -20,11 +21,12 @@ const folhas = [
   <div class="caixa grade">
     <div class="texto">
       <h1>Às vezes, cuidar de você é simplesmente parar por 50 minutos.</h1>
-      <p>Massagem no {site.nome}, em {site.cidade}. Quem te recebe e te atende, do começo ao fim, sou eu, o Mario.</p>
+      <p>Um tempo para relaxar e desconectar, em {site.cidade}. Quem te recebe e te atende, do começo ao fim, sou eu, o Mario.</p>
+      <a class="nota" href="#avaliacoes"><Estrelas /><span><b>{google.nota}</b> no Google, {google.avaliacoes} avaliações</span></a>
       <div class="acoes">
         <Botao href={linkWhatsapp(mensagens.geral)} icone="whatsapp">Agendar pelo WhatsApp</Botao>
-        <Botao href="#corpo" tipo="linha">Onde dói?</Botao>
-      <button class="ouvir" type="button" data-trilha aria-pressed="false">
+        <Botao href="#valores" tipo="linha">Ver valores</Botao>
+        <button class="ouvir" type="button" data-trilha aria-pressed="false">
         <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="tocar" d="M18 14.5l12 7.5-12 7.5z" fill="currentColor"/><path class="pausar" d="M17 15h3.4v14H17zM23.6 15H27v14h-3.4z" fill="currentColor"/></svg>
         <span data-trilha-texto>Ouvir com música</span>
       </button>
@@ -35,7 +37,7 @@ const folhas = [
         <g fill="none" stroke="currentColor" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round">{logo.tracos.map((d) => <path d={d} pathLength="1" />)}</g>
       </svg>
       <div class="petala" data-petala>
-        <Image src={foto} alt="Mario sorrindo, sentado de pernas cruzadas sobre a maca, diante do mural de palmeiras do estúdio" widths={[360, 492]} sizes="(min-width: 900px) 26rem, 62vw" loading="eager" fetchpriority="high" quality={88} />
+        <Image src={foto} alt="Mario sorrindo, sentado de pernas cruzadas sobre a maca, diante do mural de palmeiras do estúdio" widths={[360, 560, 785]} sizes="(min-width: 900px) 26rem, 62vw" loading="eager" fetchpriority="high" quality={88} />
       </div>
       <span class="luz" aria-hidden="true"></span>
     </div>
@@ -47,6 +49,7 @@ const folhas = [
   .texto { display: grid; gap: 1.15rem; justify-items: start; position: relative; z-index: 2; }
   h1 { font-size: clamp(2.1rem, min(4.5vw, 8.6svh), 4rem); line-height: 1.1; }
   .texto p { font-size: 1.12rem; max-width: 32rem; color: #e8ece2; }
+  .nota { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; font-size: clamp(0.94rem, 4.3vw, 1.0625rem); white-space: nowrap; text-decoration: none; color: #e8ece2; } .nota:hover { text-decoration: underline; }
   .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .ouvir { display: inline-flex; align-items: center; gap: 0.75rem; background: none; border: 0; padding: 0.2rem 0.6rem 0.2rem 0; font-weight: 600; }
   .ouvir svg { width: 2.6rem; height: 2.6rem; }
@@ -76,6 +79,7 @@ const folhas = [
   @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes lampada { from { opacity: 0.55; } to { opacity: 1; } }
   @keyframes brisa { from { transform: rotate(-3.5deg); } to { transform: rotate(4deg); } }
+  @media (max-width: 899px) { .acoes { gap: 0.6rem; } .ouvir { gap: 0.5rem; padding-right: 0; } .acoes :global(.linha) { padding-inline: 1.25rem; } }
   @media (min-width: 900px) {
     .grade { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); height: clamp(26rem, calc(100svh - 7rem), 44rem); gap: 2rem; padding-top: 1rem; }
     .texto { padding-bottom: 2rem; }
