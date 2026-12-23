@@ -7,7 +7,7 @@ import { depoimentos, google } from '../data/site';
     <div class="caixa grade">
       <div class="nota">
         <h2>Quem já passou por aqui</h2>
-        <p class="placar"><b>{google.nota}</b><span><Estrelas />{google.avaliacoes} avaliações no Google</span></p>
+        <p class="placar"><b>{google.nota}</b><Estrelas /></p>
         <a href={google.link} target="_blank" rel="noopener">Ver todas no Google</a>
       </div>
       <ul>
@@ -24,7 +24,7 @@ import { depoimentos, google } from '../data/site';
 <style>
   .grade { display: grid; gap: 2rem; }
   .nota { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
-  .placar { display: flex; align-items: center; gap: 1rem; } .placar > b { font-family: var(--titulo); font-weight: 300; font-size: 4.2rem; line-height: 1; } .placar span { display: grid; gap: 0.35rem; line-height: 1.3; color: var(--texto-2); }
+  .placar { display: flex; align-items: center; gap: 1rem; } .placar > b { font-family: var(--titulo); font-weight: 300; font-size: 4.2rem; line-height: 1; }
   .nota a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.4rem; border-radius: 99px; border: 1.5px solid var(--salvia); font-weight: 700; text-decoration: none; transition: background-color 0.3s, color 0.3s; } .nota a:hover { background: var(--salvia); color: #fff; }
   ul { list-style: none; padding: 0; display: grid; gap: 1.4rem; }
   blockquote { background: var(--papel); border-radius: 1.4rem 1.4rem 1.4rem 0.3rem; padding: 1.3rem 1.5rem; }

@@ -24,7 +24,7 @@ export const site = {
 };
 
 /** Nota do perfil no Google. Atualize de vez em quando. */
-export const google = { nota: '5,0', avaliacoes: 23, link: 'https://share.google/nImfTDwpK5VleJyVI' };
+export const google = { nota: '5,0', link: 'https://share.google/nImfTDwpK5VleJyVI' };
 
 export type Figura = 'ondas' | 'pontos' | 'ventosas' | 'alongar';
 

@@ -3,10 +3,9 @@ import { Image } from 'astro:assets';
 import foto from '../assets/mario-abertura.jpg';
 import logo from '../assets/logo.json';
 import Botao from './Botao.astro';
-import Estrelas from './Estrelas.astro';
 import { folhaDePalmeira } from '../lib/folha';
 import { linkWhatsapp, mensagens } from '../lib/whatsapp';
-import { google, site } from '../data/site';
+import { site } from '../data/site';
 const folha = folhaDePalmeira();
 const folhas = [
   { c: 'f1', p: 0.35 }, { c: 'f2', p: 0.7 }, { c: 'f3', p: 1.15 }, { c: 'f4', p: 0.9 },
@@ -22,7 +21,6 @@ const folhas = [
     <div class="texto">
       <h1>Às vezes, cuidar de você é simplesmente parar por 50 minutos.</h1>
       <p>Um tempo para relaxar e desconectar, em {site.cidade}. Quem te recebe e te atende, do começo ao fim, sou eu, o Mario.</p>
-      <a class="nota" href="#avaliacoes"><Estrelas /><span><b>{google.nota}</b> no Google, {google.avaliacoes} avaliações</span></a>
       <div class="acoes">
         <Botao href={linkWhatsapp(mensagens.geral)} icone="whatsapp">Agendar pelo WhatsApp</Botao>
         <Botao href="#valores" tipo="linha">Ver valores</Botao>
@@ -49,7 +47,6 @@ const folhas = [
   .texto { display: grid; gap: 1.15rem; justify-items: start; position: relative; z-index: 2; }
   h1 { font-size: clamp(2.1rem, min(4.5vw, 8.6svh), 4rem); line-height: 1.1; }
   .texto p { font-size: 1.12rem; max-width: 32rem; color: #e8ece2; }
-  .nota { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; font-size: clamp(0.94rem, 4.3vw, 1.0625rem); white-space: nowrap; text-decoration: none; color: #e8ece2; } .nota:hover { text-decoration: underline; }
   .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .ouvir { display: inline-flex; align-items: center; gap: 0.75rem; background: none; border: 0; padding: 0.2rem 0.6rem 0.2rem 0; font-weight: 600; }
   .ouvir svg { width: 2.6rem; height: 2.6rem; }
