@@ -4,8 +4,8 @@
 export const site = {
   /** true = o site abre pelo link, mas não aparece nas buscas. Mude para false ao publicar de verdade. */
   foraDoGoogle: true,
-  /** Endereço do site, com barra no fim. Hoje é o da demo; troque quando houver domínio próprio. */
-  url: 'https://rogelio-fraga-dev.github.io/massoterapeuta/',
+  /** Endereço do site, com barra no fim. */
+  url: 'https://omarioterapeuta.com.br/',
 
   nome: 'Espaço Bem-Estar',
   cidade: 'Catalão – GO',
